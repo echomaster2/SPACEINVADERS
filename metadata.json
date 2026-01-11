@@ -1,0 +1,9 @@
+{
+  "name": "EchoMaster - Elite Operator Edition",
+  "description": "A tactical ultrasound education platform with real-time physics simulation and AI mentor Harvey. Authorized for Operator use.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "access_token_ref": "165ac8804810a3bc1ca6bcef959c917b1c23f389516e2593b487c9a1da280e1a"
+}
