@@ -162,7 +162,7 @@ export const NarrationService = {
                 base64Audio = await withRetry(async () => {
                     const ai = new GoogleGenAI({ apiKey: (import.meta.env.VITE_GEMINI_API_KEY || (typeof process !== 'undefined' ? process.env.API_KEY : '')) as string });
                     const response = await ai.models.generateContent({
-                        model: "gemini-2.5-flash-preview-tts",
+                        model: "gemini-2.0-flash-exp",
                         contents: [{ parts: [{ text }] }],
                         config: {
                             responseModalities: [Modality.AUDIO],
@@ -202,7 +202,7 @@ export const NarrationService = {
             await withRetry(async () => {
                 const ai = new GoogleGenAI({ apiKey: (import.meta.env.VITE_GEMINI_API_KEY || (typeof process !== 'undefined' ? process.env.API_KEY : '')) as string });
                 const response = await ai.models.generateContent({
-                    model: "gemini-2.5-flash-preview-tts",
+                    model: "gemini-2.0-flash-exp",
                     contents: [{ parts: [{ text }] }],
                     config: {
                         responseModalities: [Modality.AUDIO],
@@ -269,7 +269,7 @@ export const NarrationService = {
 
         const base64Audio = await withRetry(async () => {
             const audioResponse = await ai.models.generateContent({
-                model: "gemini-2.5-flash-preview-tts",
+                model: "gemini-2.0-flash-exp",
                 contents: script,
                 config: {
                     responseModalities: [Modality.AUDIO],
