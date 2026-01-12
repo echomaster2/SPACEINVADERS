@@ -43,7 +43,7 @@ const getModuleContent = (activeModule: CourseModuleData | null): string => {
 
 const AIAssistant: React.FC<AIAssistantProps> = ({ activeModule }) => {
   const { isOpen, setIsOpen, lastQuestion, contextLabel, clearTrigger, setIsThinking } = useAIAssistant();
-  const { playClick, playWhoosh, playNeuralPulse, playError, playComplete } = useSound();
+  const { playClick, playWhoosh, playNeuralPulse, playError, playSuccess } = useSound();
   const [isVoiceActive, setIsVoiceActive] = useState(false);
   const [history, setHistory] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
@@ -97,7 +97,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ activeModule }) => {
               mnemonics: pregenerated
           }]);
           setIsLoading(false);
-          playComplete();
+          playSuccess();
           return;
       }
 
@@ -124,7 +124,7 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ activeModule }) => {
                   type: 'mnemonic'
               });
           });
-          playComplete();
+          playSuccess();
 
       } catch (e) {
           console.error(e);
@@ -213,10 +213,11 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ activeModule }) => {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          initial={{ opacity: 0, x: 100 }}
+          initial={{ opacity: 0, x: '100%' }}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: 100 }}
-          className="fixed top-0 right-0 h-full w-[450px] bg-slate-900/95 backdrop-blur-xl border-l border-cyan-500/30 shadow-2xl z-50 flex flex-col"
+          exit={{ opacity: 0, x: '100%' }}
+          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          className="fixed top-0 right-0 h-full w-full sm:w-[450px] bg-slate-900/95 backdrop-blur-xl border-l border-cyan-500/30 shadow-2xl z-50 flex flex-col"
         >
           {/* Header */}
           <div className="p-4 border-b border-cyan-500/20 flex items-center justify-between bg-slate-900/50">

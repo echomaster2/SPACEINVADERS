@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useUser } from '../contexts/UserContext';
 import { useSettings } from '../contexts/SettingsContext';
+import { supabase } from '../lib/supabaseClient';
 import ControlButton from './demos/ControlButton';
 import { SparklesIcon, TargetIcon, BrainIcon, SpeakerWaveIcon, MusicIcon, ListBulletIcon } from './Icons';
 import { NarrationSyncManager } from './NarrationSyncManager';
@@ -90,6 +91,17 @@ const AdminConsole: React.FC<AdminConsoleProps> = ({ onClose }) => {
         addLog("GLOBAL SYNTHESIS COMPLETE.");
     };
 
+    const checkSupabaseConnection = async () => {
+        addLog("TESTING NEURAL LINK (SUPABASE)...");
+        try {
+            const { data, error } = await supabase.from('user_profiles').select('count', { count: 'exact', head: true });
+            if (error) throw error;
+            addLog(`CONNECTION ESTABLISHED. STATUS: ONLINE.`);
+        } catch (e: any) {
+            addLog(`CONNECTION FAILED: ${e.message}`);
+        }
+    };
+
     return (
         <div className="max-w-[1400px] mx-auto p-4 sm:p-10 pt-6 min-h-screen">
             <header className="flex justify-between items-center mb-10">
@@ -174,6 +186,12 @@ const AdminConsole: React.FC<AdminConsoleProps> = ({ onClose }) => {
                                     <div className="flex items-center gap-2">
                                         <SpeakerWaveIcon className="w-3 h-3" />
                                         <span>Trigger Narration Sync</span>
+                                    </div>
+                                </ControlButton>
+                                <ControlButton fullWidth secondary onClick={checkSupabaseConnection} className="border-green-500/30 text-green-400 h-12 text-[10px] font-black uppercase tracking-widest">
+                                    <div className="flex items-center gap-2">
+                                        <SparklesIcon className="w-3 h-3" />
+                                        <span>Test Neural Link (Supabase)</span>
                                     </div>
                                 </ControlButton>
                                 <ControlButton fullWidth secondary onClick={resetProgress} className="border-red-500/30 text-red-500 h-12 text-[10px] font-black uppercase tracking-widest">

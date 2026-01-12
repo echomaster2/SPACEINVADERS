@@ -59,7 +59,7 @@ const KnowledgeCheck: React.FC<{
 const KeyPurposes: React.FC = () => (
     <div className="mt-8 pt-6 border-t border-white/10">
       <h3 className="text-xl font-bold text-yellow-400 mb-4 text-center">Key Purposes of Time Gain Compensation (TGC)</h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 text-sm">
         <div className="bg-gray-800/50 p-4 rounded-lg border border-white/10">
           <h4 className="font-semibold text-white mb-2">1. Compensate for Attenuation</h4>
           <p className="text-white/70">Sound waves lose energy (attenuate) with depth. TGC boosts the gain for deeper echoes to ensure they are displayed with appropriate brightness.</p>
@@ -164,7 +164,7 @@ const TgcDemo: React.FC = () => {
                                         max="100"
                                         value={gain}
                                         onChange={e => handleGainChange(index, Number(e.target.value))}
-                                        className="w-full h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-yellow-400"
+                                        className="w-full h-1.5 sm:h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-yellow-400"
                                     />
                                 </div>
                             ))}

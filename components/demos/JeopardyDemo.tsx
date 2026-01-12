@@ -248,7 +248,7 @@ const JeopardyDemo: React.FC = () => {
                                 whileHover={{ scale: 1.05, borderColor: 'var(--gold)' }}
                                 whileTap={{ scale: 0.95 }}
                                 onClick={() => setDifficulty(level)}
-                                className="px-8 py-6 rounded-2xl bg-gray-800 border-2 border-white/10 transition-all text-xl font-bold text-white w-64 shadow-lg"
+                                className="px-8 py-6 rounded-2xl bg-gray-800 border-2 border-white/10 transition-all text-xl font-bold text-white w-full sm:w-64 shadow-lg"
                             >
                                 {level}
                             </motion.button>
@@ -301,7 +301,7 @@ const JeopardyDemo: React.FC = () => {
                                         disabled={isAnswered}
                                         whileHover={!isAnswered ? { scale: 1.05, y: -2, zIndex: 10 } : {}}
                                         whileTap={!isAnswered ? { scale: 0.9 } : {}}
-                                        className={`w-full aspect-video sm:aspect-[4/3] rounded-lg border-2 flex items-center justify-center font-mono font-bold text-lg sm:text-2xl transition-all shadow-md ${
+                                        className={`w-full aspect-video sm:aspect-[4/3] min-h-[44px] rounded-lg border-2 flex items-center justify-center font-mono font-bold text-lg sm:text-2xl transition-all shadow-md ${
                                             isAnswered 
                                                 ? 'bg-gray-900 border-gray-800 text-gray-700 cursor-default opacity-50' 
                                                 : 'bg-blue-900 border-blue-700 text-[var(--gold)] hover:bg-blue-800 hover:border-[var(--gold)] hover:shadow-[0_0_15px_rgba(212,175,55,0.3)]'
@@ -327,24 +327,24 @@ const JeopardyDemo: React.FC = () => {
                                 className="bg-[#0f0f0f] border border-[var(--gold)] rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl relative perspective-1000"
                             >
                                 {/* Modal Header */}
-                                <div className="bg-blue-900 p-6 text-center border-b border-blue-800">
+                                <div className="bg-blue-900 p-4 sm:p-6 text-center border-b border-blue-800">
                                     <motion.h3 
                                         initial={{ scale: 0.8, opacity: 0 }}
                                         animate={{ scale: 1, opacity: 1 }}
                                         transition={{ delay: 0.3 }}
-                                        className="text-[var(--gold)] font-mono text-4xl font-black drop-shadow-[0_0_10px_var(--gold)]"
+                                        className="text-[var(--gold)] font-mono text-3xl sm:text-4xl font-black drop-shadow-[0_0_10px_var(--gold)]"
                                     >
                                         ${activeQuestion.value}
                                     </motion.h3>
                                 </div>
 
                                 {/* Question Content */}
-                                <div className="p-8">
+                                <div className="p-4 sm:p-8">
                                     <motion.p 
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: 0.4 }}
-                                        className="text-xl sm:text-2xl text-white text-center font-medium mb-10 leading-relaxed"
+                                        className="text-lg sm:text-2xl text-white text-center font-medium mb-6 sm:mb-10 leading-relaxed"
                                     >
                                         {activeQuestion.question}
                                     </motion.p>

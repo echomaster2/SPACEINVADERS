@@ -23,6 +23,8 @@ import { useSettings } from './contexts/SettingsContext';
 import { useSound } from './contexts/SoundContext';
 import { useAIAssistant } from './contexts/AIAssistantContext';
 import { useAudioPlayer } from './contexts/AudioPlayerContext';
+import { NarrationService } from './utils/narrationService';
+import { FullScreenIcon } from './components/Icons';
 
 const RightSideMascot: React.FC = () => {
   const { isOpen, setIsOpen, isThinking } = useAIAssistant();
@@ -98,12 +100,52 @@ const App: React.FC = () => {
   const [showIntro, setShowIntro] = useState(true);
   const [activeView, setActiveView] = useState<ActiveView>('dashboard');
   const [activeModuleId, setActiveModuleId] = useState<DemoId | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   
   const { userProfile, resetProgress, setLastActiveModule, updateProfile } = useUser();
   const { notifications, removeNotification } = useNotification();
   const { settings } = useSettings();
   const { isOpen: isAIOpen } = useAIAssistant();
   const { playSystemTrackForView } = useAudioPlayer();
+
+  useEffect(() => {
+    const handleInteraction = () => {
+        NarrationService.resume().catch(() => {});
+        window.removeEventListener('click', handleInteraction);
+        window.removeEventListener('keydown', handleInteraction);
+        window.removeEventListener('touchstart', handleInteraction);
+    };
+
+    window.addEventListener('click', handleInteraction);
+    window.addEventListener('keydown', handleInteraction);
+    window.addEventListener('touchstart', handleInteraction);
+
+    return () => {
+        window.removeEventListener('click', handleInteraction);
+        window.removeEventListener('keydown', handleInteraction);
+        window.removeEventListener('touchstart', handleInteraction);
+    };
+  }, []);
+
+  useEffect(() => {
+    const update = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    update();
+    document.addEventListener('fullscreenchange', update);
+    return () => document.removeEventListener('fullscreenchange', update);
+  }, []);
+
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (e) {
+    }
+  }, []);
   
   const isMobile = typeof window !== 'undefined' ? window.innerWidth < 1024 : false;
   const lastInteractionRef = useRef<number>(Date.now());
@@ -113,11 +155,9 @@ const App: React.FC = () => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [userProfile?.theme]);
 
-  // Screen-Aware Music System
+  // Background Music: start at intro and continue through app
   useEffect(() => {
-      if (!showIntro) {
-          playSystemTrackForView(activeView);
-      }
+      playSystemTrackForView(showIntro ? 'startup' : activeView);
   }, [activeView, showIntro, playSystemTrackForView]);
 
   // Interaction Monitor for Auto-Advance Failsafe
@@ -203,6 +243,13 @@ const App: React.FC = () => {
 
   return (
     <div className="bg-[#0a0a0a] text-white min-h-screen flex flex-col relative overflow-hidden">
+      <button
+        onClick={toggleFullscreen}
+        className="fixed top-4 left-4 z-[1200] w-11 h-11 rounded-full bg-black/60 border border-white/10 hover:border-[var(--gold)]/40 text-white/70 hover:text-white flex items-center justify-center backdrop-blur-md transition-colors"
+        aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+      >
+        <FullScreenIcon className="w-5 h-5" />
+      </button>
       {settings.animationsEnabled && <FloatingParticles />}
       
       <AnimatePresence mode="wait">

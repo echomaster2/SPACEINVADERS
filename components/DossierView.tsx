@@ -71,23 +71,23 @@ const DossierView: React.FC<DossierViewProps> = ({ onClose }) => {
         <div className="max-w-[1600px] mx-auto p-4 sm:p-10 pt-6">
             <header className="flex justify-between items-center mb-10 shrink-0">
                 <div className="flex items-center gap-4">
-                    <button onClick={onClose} className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-[var(--gold)]/30 transition-all text-white/40 hover:text-white shadow-lg">
+                    <button onClick={onClose} className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-[var(--gold)]/30 transition-all text-white/40 hover:text-white shadow-lg touch-manipulation">
                         <ChevronRightIcon className="w-5 h-5 rotate-180" />
                     </button>
                     <div>
-                        <h2 className="text-2xl font-black text-white uppercase tracking-tighter">Operator Dossier</h2>
-                        <p className="text-[10px] text-white/30 font-mono uppercase tracking-[0.3em]">Sector 0 // Tactical Identity Node</p>
+                        <h2 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tighter">Operator Dossier</h2>
+                        <p className="text-[10px] sm:text-xs text-white/30 font-mono uppercase tracking-[0.3em]">Sector 0 // Tactical Identity Node</p>
                     </div>
                 </div>
                 <div className="flex items-center gap-6">
                     <div className="hidden sm:flex flex-col items-end">
-                        <span className="text-[10px] font-mono text-white/20 uppercase tracking-widest">Neural Linkage</span>
+                        <span className="text-[10px] sm:text-xs font-mono text-white/20 uppercase tracking-widest">Neural Linkage</span>
                         <div className="flex gap-1 mt-1">
                             {Array.from({ length: 4 }).map((_, i) => <div key={i} className={`w-3 h-1 rounded-full ${i < 3 ? 'bg-cyan-500 shadow-[0_0_5px_#06b6d4]' : 'bg-white/10'}`} />)}
                         </div>
                     </div>
                     <div className="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-xl border border-white/5 shadow-inner">
-                        <span className="text-[10px] font-mono text-white/40 uppercase tracking-widest">Identity: Verified</span>
+                        <span className="text-[10px] sm:text-xs font-mono text-white/40 uppercase tracking-widest">Identity: Verified</span>
                         <div className={`w-2 h-2 rounded-full animate-pulse shadow-[0_0_8px] ${diagStatus === 'online' ? 'bg-green-500 shadow-green-500/50' : diagStatus === 'testing' ? 'bg-yellow-500' : 'bg-red-500 shadow-red-500/50'}`} />
                     </div>
                 </div>
@@ -155,26 +155,26 @@ const DossierView: React.FC<DossierViewProps> = ({ onClose }) => {
                         </h4>
                         <div className="space-y-6">
                             <div>
-                                <label className="block text-[8px] font-mono text-white/20 uppercase tracking-widest mb-3">Sync Hue</label>
-                                <div className="flex flex-wrap gap-2">
+                                <label className="block text-[10px] sm:text-xs font-mono text-white/20 uppercase tracking-widest mb-3">Sync Hue</label>
+                                <div className="flex flex-wrap gap-3">
                                     {colors.map(c => (
                                         <button 
                                             key={c}
                                             onClick={() => updateAvatar({ color: c })}
-                                            className={`w-8 h-8 rounded-lg border-2 transition-all hover:scale-110 ${userProfile?.avatarConfig.color === c ? 'border-white scale-110 shadow-[0_0_10px_white]' : 'border-transparent opacity-40 hover:opacity-80'}`}
+                                            className={`w-11 h-11 rounded-xl border-2 transition-all hover:scale-110 touch-manipulation ${userProfile?.avatarConfig.color === c ? 'border-white scale-110 shadow-[0_0_10px_white]' : 'border-transparent opacity-40 hover:opacity-80'}`}
                                             style={{ backgroundColor: c }}
                                         />
                                     ))}
                                 </div>
                             </div>
                             <div>
-                                <label className="block text-[8px] font-mono text-white/20 uppercase tracking-widest mb-3">Neural Rig</label>
+                                <label className="block text-[10px] sm:text-xs font-mono text-white/20 uppercase tracking-widest mb-3">Neural Rig</label>
                                 <div className="flex flex-wrap gap-2">
                                     {accessories.map(acc => (
                                         <button 
                                             key={acc}
                                             onClick={() => updateAvatar({ accessory: acc })}
-                                            className={`px-3 py-1.5 rounded-lg border text-[10px] font-bold uppercase transition-all ${userProfile?.avatarConfig.accessory === acc ? 'bg-white text-black border-white shadow-lg' : 'bg-white/5 border-white/10 text-white/40 hover:text-white hover:bg-white/10'}`}
+                                            className={`px-4 py-2.5 rounded-xl border text-[10px] sm:text-xs font-bold uppercase transition-all min-h-[44px] touch-manipulation ${userProfile?.avatarConfig.accessory === acc ? 'bg-white text-black border-white shadow-lg' : 'bg-white/5 border-white/10 text-white/40 hover:text-white hover:bg-white/10'}`}
                                         >
                                             {acc}
                                         </button>
@@ -194,13 +194,13 @@ const DossierView: React.FC<DossierViewProps> = ({ onClose }) => {
                             <h3 className="text-xl font-black text-white uppercase tracking-tight flex items-center gap-3">
                                 Neural Proficiency Matrix
                             </h3>
-                            <span className="text-[10px] font-mono text-white/40 uppercase tracking-widest">Level Progression</span>
+                            <span className="text-[10px] sm:text-xs font-mono text-white/40 uppercase tracking-widest">Level Progression</span>
                         </div>
                         
                         <div className="mb-10 p-4 bg-black/40 rounded-2xl border border-white/5">
                             <div className="flex justify-between mb-2">
-                                <span className="text-[9px] font-black text-cyan-400 uppercase tracking-widest">Next Level Sync</span>
-                                <span className="text-[9px] font-mono text-white/40">{Math.round(xpProgress * 10)} / 1000 XP</span>
+                                <span className="text-[9px] sm:text-[10px] font-black text-cyan-400 uppercase tracking-widest">Next Level Sync</span>
+                                <span className="text-[9px] sm:text-[10px] font-mono text-white/40">{Math.round(xpProgress * 10)} / 1000 XP</span>
                             </div>
                             <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
                                 <motion.div 
@@ -218,7 +218,7 @@ const DossierView: React.FC<DossierViewProps> = ({ onClose }) => {
                                 return (
                                     <div key={i} className="space-y-3">
                                         <div className="flex justify-between items-end">
-                                            <p className="text-[11px] font-black text-white/70 uppercase tracking-widest">{prog.label}</p>
+                                            <p className="text-[11px] sm:text-xs font-black text-white/70 uppercase tracking-widest">{prog.label}</p>
                                             <p className="text-sm font-mono text-white font-black">{prog.done} <span className="text-white/20">/ {prog.total} UNITs</span></p>
                                         </div>
                                         <div className="h-4 w-full bg-black rounded-full p-1 border border-white/5 relative shadow-inner">
@@ -242,7 +242,7 @@ const DossierView: React.FC<DossierViewProps> = ({ onClose }) => {
                         <div className="flex justify-between items-center mb-10">
                             <div>
                                 <h3 className="text-xl font-black text-white uppercase tracking-tight">Honor Guard</h3>
-                                <p className="text-[10px] text-white/30 font-mono uppercase tracking-[0.2em] mt-1">Proof of Cognitive Synchronization</p>
+                                <p className="text-[10px] sm:text-xs text-white/30 font-mono uppercase tracking-[0.2em] mt-1">Proof of Cognitive Synchronization</p>
                             </div>
                             <div className="px-5 py-2.5 rounded-2xl bg-white/5 border border-white/10 font-mono text-sm font-black text-white shadow-inner">
                                 {userProfile?.achievements.length} <span className="text-white/20 mx-1">/</span> {ACHIEVEMENTS.length}
@@ -259,7 +259,7 @@ const DossierView: React.FC<DossierViewProps> = ({ onClose }) => {
                                         className={`group relative aspect-square p-4 rounded-3xl border transition-all duration-500 flex flex-col items-center justify-center text-center cursor-help ${isUnlocked ? 'bg-[var(--gold)]/5 border-[var(--gold)]/40 shadow-[0_10px_20px_rgba(212,175,55,0.1)]' : 'bg-black/40 border-white/5 opacity-30 grayscale'}`}
                                     >
                                         <div className="text-4xl mb-2 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">{ach.icon}</div>
-                                        <h4 className="text-[9px] font-black text-white uppercase tracking-tighter leading-tight">{ach.title}</h4>
+                                        <h4 className="text-[9px] sm:text-[10px] font-black text-white uppercase tracking-tighter leading-tight">{ach.title}</h4>
                                         {isUnlocked && <div className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-[var(--gold)] shadow-[0_0_8px_var(--gold)] animate-pulse" />}
                                     </div>
                                 );
@@ -270,14 +270,14 @@ const DossierView: React.FC<DossierViewProps> = ({ onClose }) => {
 
                 {/* Telemetry Matrix (Activity Log) */}
                 <aside className="lg:col-span-3">
-                    <div className="bg-[#0b0b0d] border border-white/10 rounded-[2.5rem] flex flex-col h-[800px] shadow-2xl relative overflow-hidden">
+                    <div className="bg-[#0b0b0d] border border-white/10 rounded-[2.5rem] flex flex-col h-[500px] lg:h-[800px] shadow-2xl relative overflow-hidden">
                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-500/20 to-transparent opacity-40" />
                         
                         <div className="p-8 border-b border-white/5 bg-white/[0.02]">
                             <h3 className="text-xs font-black text-white uppercase tracking-[0.3em] flex items-center gap-3">
                                 <ListBulletIcon className="w-4 h-4 text-red-500" /> Operational Ticker
                             </h3>
-                            <p className="text-[8px] font-mono text-white/30 uppercase mt-2">Live Neural Telemetry Feed</p>
+                            <p className="text-[10px] font-mono text-white/30 uppercase mt-2">Live Neural Telemetry Feed</p>
                         </div>
 
                         <div className="flex-grow overflow-y-auto p-4 custom-scrollbar flex flex-col-reverse gap-4">
@@ -290,7 +290,7 @@ const DossierView: React.FC<DossierViewProps> = ({ onClose }) => {
                                         className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 flex flex-col gap-2 relative group/log hover:border-white/10 transition-colors"
                                     >
                                         <div className="flex justify-between items-start">
-                                            <span className={`px-2 py-0.5 rounded text-[7px] font-mono font-bold uppercase ${
+                                            <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase ${
                                                 log.type === 'module_complete' ? 'bg-green-500/20 text-green-400' :
                                                 log.type === 'achievement' ? 'bg-yellow-500/20 text-yellow-400' :
                                                 log.type === 'system_boot' ? 'bg-blue-500/20 text-blue-400' :

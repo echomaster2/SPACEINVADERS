@@ -89,27 +89,27 @@ const NonlinearWaveSection: React.FC = () => {
         >
             <div className="flex flex-col md:flex-row gap-6">
                 <div className="w-full md:w-2/3">
-                    <div className="h-48 bg-gray-800/50 rounded-xl overflow-hidden relative">
+                    <div className="h-40 sm:h-48 bg-gray-800/50 rounded-xl overflow-hidden relative">
                         <svg width="200%" height="100%" className="absolute top-0 left-0" style={{ animation: `pressure-wave-sync 4s linear infinite` }}>
                             <path d={wavePath} stroke="#f97316" strokeWidth="3" fill="none" style={{ transition: 'd 0.3s ease-in-out' }} />
                         </svg>
                     </div>
                     <div className="mt-4">
-                        <label className="block text-white/80 mb-2">Acoustic Power (MI)</label>
-                        <input type="range" min="0.2" max="1.8" step="0.1" value={mi} onChange={e => setMi(Number(e.target.value))} className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-yellow-400" />
+                        <label className="block text-[10px] sm:text-xs font-black text-white/40 uppercase tracking-widest mb-2">Acoustic Power (MI)</label>
+                        <input type="range" min="0.2" max="1.8" step="0.1" value={mi} onChange={e => setMi(Number(e.target.value))} className="w-full h-1.5 sm:h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-yellow-400" />
                         <div className="text-center mt-2 font-mono text-lg text-yellow-400">{mi.toFixed(1)}</div>
                     </div>
                 </div>
-                <div className="w-full md:w-1/3 h-64 bg-black/50 rounded-xl p-4 flex flex-col justify-end">
+                <div className="w-full md:w-1/3 h-48 sm:h-64 bg-black/50 rounded-xl p-4 flex flex-col justify-end">
                      <h4 className="text-sm font-semibold text-white/80 mb-2 text-center">Frequency Spectrum</h4>
-                    <div className="w-full h-full flex items-end justify-center gap-12 border-b-2 border-gray-600">
+                    <div className="w-full h-full flex items-end justify-center gap-6 sm:gap-12 border-b-2 border-gray-600">
                         <div className="flex flex-col items-center">
-                            <div className="w-8 bg-cyan-400 transition-all duration-300" style={{ height: '80px' }}></div>
-                            <p className="text-xs font-bold mt-2 text-cyan-300">f₀ (Fundamental)</p>
+                            <div className="w-6 sm:w-8 bg-cyan-400 transition-all duration-300" style={{ height: '80px' }}></div>
+                            <p className="text-[10px] sm:text-xs font-bold mt-2 text-cyan-300">f₀ (Fundamental)</p>
                         </div>
                          <div className="flex flex-col items-center">
-                            <div className="w-8 bg-orange-500 transition-all duration-300" style={{ height: `${harmonicAmplitude}px` }}></div>
-                            <p className="text-xs font-bold mt-2 text-orange-400">2f₀ (Harmonic)</p>
+                            <div className="w-6 sm:w-8 bg-orange-500 transition-all duration-300" style={{ height: `${harmonicAmplitude}px` }}></div>
+                            <p className="text-[10px] sm:text-xs font-bold mt-2 text-orange-400">2f₀ (Harmonic)</p>
                         </div>
                     </div>
                 </div>
@@ -129,7 +129,7 @@ const HarmonicAdvantageSection: React.FC = () => {
             description="By filtering out the fundamental frequency and only processing the cleaner harmonic echoes, systems create images with better resolution and fewer near-field artifacts."
         >
             <div className="flex flex-col md:flex-row gap-6">
-                <div className="w-full md:w-2/3 h-80 bg-black rounded-xl relative overflow-hidden">
+                <div className="w-full md:w-2/3 h-64 sm:h-80 bg-black rounded-xl relative overflow-hidden">
                     {/* Near-field clutter for fundamental */}
                     <div className={`absolute top-0 left-0 w-full h-1/4 bg-gray-500/20 backdrop-blur-sm transition-opacity duration-500 z-10 ${mode === 'fundamental' ? 'opacity-100' : 'opacity-0'}`}
                          style={{ backgroundImage: 'radial-gradient(#fff 0.5px, transparent 0.5px)', backgroundSize: '8px 8px' }}>

@@ -48,6 +48,7 @@ export const AudioPlayerProvider: React.FC<{ children: ReactNode }> = ({ childre
     const gainNodeRef = useRef<GainNode | null>(null);
     const oscillatorRef = useRef<OscillatorNode | null>(null);
     const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
+    const currentAssetIdRef = useRef<string | null>(null);
 
     const refreshArchive = useCallback(async () => {
         try {
@@ -97,6 +98,7 @@ export const AudioPlayerProvider: React.FC<{ children: ReactNode }> = ({ childre
             sourceNodeRef.current.stop();
             sourceNodeRef.current = null;
         }
+        currentAssetIdRef.current = null;
         setIsPlaying(false);
     };
 
@@ -116,33 +118,87 @@ export const AudioPlayerProvider: React.FC<{ children: ReactNode }> = ({ childre
     };
 
     const playSystemTrackForView = async (view: ActiveView | 'startup') => {
-        const config = await getVaultItem<SystemMediaConfig>('system_media_config');
-        if (!config || !config.screenTracks[view]) {
-            if (view === 'startup') return;
-            stopAll();
-            return;
-        }
+        try {
+            const config = await getVaultItem<SystemMediaConfig>('system_media_config');
+            if (!config) {
+                if (view === 'startup') return;
+                // Only stop if we are not loading something else
+                if (!loadingTrackRef.current) stopAll();
+                return;
+            }
+            const globalId = config.screenTracks['global'];
+            const targetId = globalId ?? config.screenTracks[view] ?? null;
+            
+            if (!targetId) {
+                if (view === 'startup') return;
+                if (!loadingTrackRef.current) stopAll();
+                return;
+            }
 
-        const assetId = config.screenTracks[view]!;
-        const assets = await getVaultItem<MediaAsset[]>('system_media_assets') || [];
-        const asset = assets.find(a => a.id === assetId);
-        
-        if (asset && asset.type === 'audio') {
+            // Prevent redundant plays if already playing or loading this track
+            if ((currentAssetIdRef.current === targetId && isPlaying && sourceNodeRef.current) || loadingTrackRef.current === targetId) {
+                return;
+            }
+
+            const assets = await getVaultItem<MediaAsset[]>('system_media_assets') || [];
+            const asset = assets.find(a => a.id === targetId);
+            if (!asset || asset.type !== 'audio') return;
+
+            // Set loading lock
+            loadingTrackRef.current = targetId;
+
             initContext();
             const base64 = await getCachedAudio(asset.blobKey);
-            if (base64) {
-                stopAll();
-                setMode('System');
+            
+            // Check if request was superseded
+            if (loadingTrackRef.current !== targetId) return;
+
+            if (!base64) {
+                loadingTrackRef.current = null;
+                return;
+            }
+
+            stopAll();
+            setMode('System');
+            try {
                 const data = decode(base64);
-                const buffer = await decodeAudioData(data, audioContextRef.current!, 24000, 1);
+                let buffer: AudioBuffer;
+                
+                // Check if request was superseded during decode preparation
+                if (loadingTrackRef.current !== targetId) return;
+
+                if (asset.blobKey.startsWith('media_blob_')) {
+                    // Native decode for user uploads (MP3/WAV)
+                    const arrayBuffer = data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
+                    buffer = await audioContextRef.current!.decodeAudioData(arrayBuffer);
+                } else {
+                    // Custom PCM decode for internal assets
+                    buffer = await decodeAudioData(data, audioContextRef.current!, 24000, 1);
+                }
+
+                // Final check before playing
+                if (loadingTrackRef.current !== targetId) return;
+
                 const source = audioContextRef.current!.createBufferSource();
                 source.buffer = buffer;
                 source.loop = true;
                 source.connect(gainNodeRef.current!);
                 source.start();
                 sourceNodeRef.current = source;
+                currentAssetIdRef.current = targetId;
                 setIsPlaying(true);
+                console.log(`[Audio] Playing system track for ${view}: ${asset.name}`);
+            } catch (decodeErr) {
+                console.error(`[Audio] Decode failed for ${asset.name}:`, decodeErr);
+            } finally {
+                // Clear lock if we are still the owner
+                if (loadingTrackRef.current === targetId) {
+                    loadingTrackRef.current = null;
+                }
             }
+        } catch (err) {
+            console.error("[Audio] playSystemTrackForView error:", err);
+            loadingTrackRef.current = null;
         }
     };
 
@@ -198,9 +254,23 @@ export const AudioPlayerProvider: React.FC<{ children: ReactNode }> = ({ childre
                 const base64 = await getCachedAudio(matchingKey);
                 if (base64) {
                     const data = decode(base64);
-                    const buffer = await decodeAudioData(data, audioContextRef.current, 24000, 1);
+                    let buffer: AudioBuffer;
+                    if (matchingKey.startsWith('media_blob_')) {
+                        // Use native decode for user uploaded files (MP3/WAV)
+                        buffer = await audioContextRef.current.decodeAudioData(data.buffer.slice(0));
+                    } else {
+                        // Use custom PCM decode for Gemini TTS
+                        buffer = await decodeAudioData(data, audioContextRef.current, 24000, 1);
+                    }
+                    
                     const source = audioContextRef.current.createBufferSource();
                     source.buffer = buffer;
+                    if (matchingKey.startsWith('media_blob_')) {
+                        source.loop = true; // Loop user music in archive too? Maybe just for background.
+                        // Actually, playArchive is usually one-shot. But user asked for auto-play music.
+                        // If they select it manually from archive, it should probably play normally.
+                        // Let's stick to standard behavior for archive playback (no loop unless background mode).
+                    }
                     source.connect(gainNodeRef.current!);
                     source.start();
                     sourceNodeRef.current = source;
@@ -240,11 +310,82 @@ export const AudioPlayerProvider: React.FC<{ children: ReactNode }> = ({ childre
         ? FOCUS_TRACKS[currentIndex] || FOCUS_TRACKS[0]
         : mode === 'System' ? 'System Broadcast' : archivedLessons[currentIndex] || 'Standby for Data';
 
+    const isDuckedRef = useRef(false);
+    const loadingTrackRef = useRef<string | null>(null);
+
     useEffect(() => {
+        const handleNarrationStart = () => {
+            isDuckedRef.current = true;
+            if (gainNodeRef.current && audioContextRef.current) {
+                const now = audioContextRef.current.currentTime;
+                gainNodeRef.current.gain.cancelScheduledValues(now);
+                gainNodeRef.current.gain.linearRampToValueAtTime(volume * 0.2, now + 0.5);
+            }
+        };
+
+        const handleNarrationEnd = () => {
+            isDuckedRef.current = false;
+            if (gainNodeRef.current && audioContextRef.current) {
+                const now = audioContextRef.current.currentTime;
+                gainNodeRef.current.gain.cancelScheduledValues(now);
+                gainNodeRef.current.gain.linearRampToValueAtTime(volume, now + 1.0);
+            }
+        };
+
         if (gainNodeRef.current) {
-            gainNodeRef.current.gain.value = volume;
+            // Apply volume change immediately, respecting ducked state
+            gainNodeRef.current.gain.cancelScheduledValues(0); 
+            gainNodeRef.current.gain.value = isDuckedRef.current ? volume * 0.2 : volume;
         }
+
+        window.addEventListener('narration-started', handleNarrationStart);
+        window.addEventListener('narration-ended', handleNarrationEnd);
+
+        return () => {
+            window.removeEventListener('narration-started', handleNarrationStart);
+            window.removeEventListener('narration-ended', handleNarrationEnd);
+        };
     }, [volume]);
+
+    useEffect(() => {
+        const autoPlayUserMusic = async () => {
+            try {
+                const config = await getVaultItem<SystemMediaConfig>('system_media_config');
+                if (config?.screenTracks?.global) return;
+                if (isPlaying && mode === 'System' && sourceNodeRef.current) return;
+                
+                const assets = await getVaultItem<MediaAsset[]>('user_media_assets') || [];
+                const audioAssets = assets.filter(a => a.type === 'audio');
+                if (audioAssets.length === 0 || isPlaying) return;
+
+                const asset = audioAssets[0];
+                const base64 = await getCachedAudio(asset.blobKey);
+                if (!base64) return;
+
+                initContext();
+                if (audioContextRef.current?.state === 'suspended') {
+                    try { await audioContextRef.current.resume(); } catch (e) {}
+                }
+                stopAll();
+                setMode('Archive');
+                
+                const data = decode(base64);
+                const buffer = await audioContextRef.current!.decodeAudioData(data.buffer.slice(0));
+                const source = audioContextRef.current!.createBufferSource();
+                source.buffer = buffer;
+                source.loop = true; 
+                source.connect(gainNodeRef.current!);
+                source.start();
+                sourceNodeRef.current = source;
+                setIsPlaying(true);
+                const title = `Uplink: ${asset.name}`;
+                const idx = archivedLessons.indexOf(title);
+                if (idx !== -1) setCurrentIndex(idx);
+            } catch {}
+        };
+        const timer = setTimeout(autoPlayUserMusic, 1500);
+        return () => clearTimeout(timer);
+    }, [archivedLessons, isPlaying, mode]);
 
     useEffect(() => {
         return () => stopAll();

@@ -110,20 +110,20 @@ const CourseGrid: React.FC<CourseGridProps> = ({ activeFilter, onModuleClick, us
                 initial={{ opacity: 0.8, x: -5 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.1, repeat: 2 }}
-                className="bg-[#0a0a0c]/60 border border-white/[0.08] rounded-[3rem] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-10 backdrop-blur-3xl shadow-2xl relative overflow-hidden group hud-border inner-bevel ring-1 ring-white/5"
+                className="bg-[#0a0a0c]/60 border border-white/[0.08] rounded-[1.5rem] sm:rounded-[3rem] p-6 sm:p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-10 backdrop-blur-3xl shadow-2xl relative overflow-hidden group hud-border inner-bevel ring-1 ring-white/5"
             >
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(212,175,55,0.03)_0%,transparent_60%)]" />
                 
-                <div className="flex items-center gap-8 relative z-10 w-full md:w-auto">
+                <div className="flex items-center gap-4 sm:gap-8 relative z-10 w-full md:w-auto">
                     <motion.div 
                         animate={isScanning ? { rotate: [0, 90, 0], scale: [1, 1.1, 1] } : {}}
-                        className="w-20 h-20 rounded-[2rem] bg-black border border-white/10 flex items-center justify-center text-[var(--gold)] shadow-inner group-hover:scale-110 transition-all duration-700 ring-1 ring-white/10"
+                        className="w-14 h-14 sm:w-20 sm:h-20 rounded-xl sm:rounded-[2rem] bg-black border border-white/10 flex items-center justify-center text-[var(--gold)] shadow-inner group-hover:scale-110 transition-all duration-700 ring-1 ring-white/10 shrink-0"
                     >
-                        <TargetIcon className="w-10 h-10" />
+                        <TargetIcon className="w-7 h-7 sm:w-10 sm:h-10" />
                     </motion.div>
                     <div className="min-w-0">
-                        <span className="text-[9px] font-mono text-white/30 uppercase tracking-[0.4em] mb-2 block">Diagnostic_Stream_07</span>
-                        <h2 className="text-3xl sm:text-4xl font-black text-white uppercase tracking-tighter leading-none mb-2 crt-phosphor">
+                        <span className="text-[10px] sm:text-[9px] font-mono text-white/30 uppercase tracking-[0.4em] mb-1 sm:mb-2 block">Diagnostic_Stream_07</span>
+                        <h2 className="text-xl sm:text-3xl md:text-4xl font-black text-white uppercase tracking-tighter leading-none mb-1 sm:mb-2 crt-phosphor truncate">
                             Sector_{activeFilter.replace('!', '').replace(' ', '_').toUpperCase()}
                         </h2>
                         <div className="flex items-center gap-2">
@@ -132,12 +132,12 @@ const CourseGrid: React.FC<CourseGridProps> = ({ activeFilter, onModuleClick, us
                                 transition={{ duration: 1, repeat: Infinity }}
                                 className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_#22c55e]" 
                             />
-                            <span className="text-[8px] font-mono text-white/20 uppercase tracking-widest">Filters Calibrated</span>
+                            <span className="text-[10px] sm:text-[8px] font-mono text-white/20 uppercase tracking-widest">Filters Calibrated</span>
                         </div>
                     </div>
                 </div>
 
-                <div className="flex items-center gap-12 relative z-10 w-full md:w-auto justify-between md:justify-end border-t md:border-t-0 border-white/5 pt-8 md:pt-0">
+                <div className="flex items-center gap-8 sm:gap-12 relative z-10 w-full md:w-auto justify-between md:justify-end border-t md:border-t-0 border-white/5 pt-5 sm:pt-8 md:pt-0">
                     <div className="hidden lg:flex flex-col items-end gap-2">
                         <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.3em]">Synaptic_Sync</span>
                         <div className="flex gap-1.5">
@@ -147,18 +147,18 @@ const CourseGrid: React.FC<CourseGridProps> = ({ activeFilter, onModuleClick, us
                         </div>
                     </div>
                     <div className="text-right">
-                        <div className="flex items-baseline gap-3 justify-end">
+                        <div className="flex items-baseline gap-2 sm:gap-3 justify-end">
                             <motion.span 
                                 key={stats.percent}
                                 initial={{ scale: 1.2, opacity: 0 }}
                                 animate={{ scale: 1, opacity: 1 }}
-                                className="text-5xl font-black text-white font-mono leading-none tracking-tighter text-glow-cyan"
+                                className="text-3xl sm:text-5xl font-black text-white font-mono leading-none tracking-tighter text-glow-cyan"
                             >
                                 {stats.percent}%
                             </motion.span>
-                            <span className="text-xs font-bold text-white/40 uppercase tracking-[0.2em]">Mastery</span>
+                            <span className="text-[9px] sm:text-xs font-bold text-white/40 uppercase tracking-[0.2em]">Mastery</span>
                         </div>
-                        <p className="text-[9px] font-mono text-white/25 uppercase tracking-[0.2em] mt-3 font-bold">
+                        <p className="text-[8px] sm:text-[9px] font-mono text-white/25 uppercase tracking-[0.2em] mt-2 sm:mt-3 font-bold">
                             {stats.done} <span className="text-white/10">/</span> {stats.total} Nodes_Calibrated
                         </p>
                     </div>
@@ -220,14 +220,14 @@ const CourseGrid: React.FC<CourseGridProps> = ({ activeFilter, onModuleClick, us
                         initial={{ opacity: 0, y: 40 }} 
                         animate={{ opacity: 1, y: 0 }} 
                         exit={{ opacity: 0, scale: 0.9 }}
-                        className="py-40 text-center col-span-full border-2 border-dashed border-white/5 rounded-[4rem] bg-white/[0.01] backdrop-blur-3xl shadow-inner relative overflow-hidden"
+                        className="py-20 sm:py-40 text-center col-span-full border-2 border-dashed border-white/5 rounded-[3rem] sm:rounded-[4rem] bg-white/[0.01] backdrop-blur-3xl shadow-inner relative overflow-hidden"
                     >
                         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.02)_0%,transparent_70%)]" />
-                        <div className="inline-flex items-center justify-center w-24 h-24 rounded-[2rem] bg-white/5 mb-8 border border-white/10 shadow-[0_0_60px_rgba(255,255,255,0.05)] relative z-10">
-                            <span className="text-5xl opacity-40 grayscale filter blur-[0.5px]">🔍</span>
+                        <div className="inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-[1.5rem] sm:rounded-[2rem] bg-white/5 mb-6 sm:mb-8 border border-white/10 shadow-[0_0_60px_rgba(255,255,255,0.05)] relative z-10">
+                            <span className="text-4xl sm:text-5xl opacity-40 grayscale filter blur-[0.5px]">🔍</span>
                         </div>
-                        <h3 className="text-3xl font-black text-white mb-6 tracking-tighter uppercase relative z-10">Neural_Null_Result</h3>
-                        <p className="text-white/30 max-w-sm mx-auto leading-relaxed text-sm font-medium px-8 relative z-10 italic">
+                        <h3 className="text-2xl sm:text-3xl font-black text-white mb-4 sm:mb-6 tracking-tighter uppercase relative z-10">Neural_Null_Result</h3>
+                        <p className="text-white/30 max-w-sm mx-auto leading-relaxed text-xs sm:text-sm font-medium px-8 relative z-10 italic">
                             The central archives contain no modules matching the <span className="text-[var(--gold)] font-black">"{activeFilter.toUpperCase()}"</span> protocol identifier.
                         </p>
                     </motion.div>

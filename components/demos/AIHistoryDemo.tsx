@@ -35,16 +35,16 @@ const HistoryItemCard: React.FC<{ item: AIHistoryItem }> = ({ item }) => {
     };
 
     return (
-        <div className="bg-white/5 p-4 rounded-lg border border-white/10">
-            <div className="flex justify-between items-center mb-3">
+        <div className="bg-white/5 p-3 sm:p-4 rounded-lg border border-white/10">
+            <div className="flex justify-between items-center mb-2 sm:mb-3">
                 <div className="flex items-center gap-2">
-                    <span className="text-lg">{typeLabels[item.type].icon}</span>
-                    <span className="font-bold text-yellow-400">{typeLabels[item.type].label}</span>
+                    <span className="text-base sm:text-lg">{typeLabels[item.type].icon}</span>
+                    <span className="font-bold text-yellow-400 text-sm sm:text-base">{typeLabels[item.type].label}</span>
                 </div>
-                <span className="text-xs text-white/50">{new Date(item.timestamp).toLocaleString()}</span>
+                <span className="text-[10px] sm:text-xs text-white/50">{new Date(item.timestamp).toLocaleString()}</span>
             </div>
-            {item.context && <p className="text-sm text-white/70 italic mb-2">Context: {item.context}</p>}
-            <div className="text-white/90 text-sm">{renderContent()}</div>
+            {item.context && <p className="text-xs sm:text-sm text-white/70 italic mb-2">Context: {item.context}</p>}
+            <div className="text-white/90 text-xs sm:text-sm">{renderContent()}</div>
         </div>
     );
 };

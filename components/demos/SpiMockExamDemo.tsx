@@ -8,8 +8,8 @@ import ControlButton from './ControlButton';
 import NarrativeTerminal from '../NarrativeTerminal';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSound } from '../../contexts/SoundContext';
-/* Added missing BrainIcon to imports */
 import { BrainIcon } from '../Icons';
+import { generateJSONResponse } from '../../utils/apiService';
 
 type ExamState = 'start' | 'running' | 'paused' | 'finished';
 type ViewMode = 'exam' | 'review';
@@ -170,12 +170,12 @@ const SpiMockExamDemo: React.FC<SpiMockExamDemoProps> = ({ onNavigate }) => {
 
     if (examState === 'start') {
         return (
-            <div className="flex flex-col items-center justify-center h-full text-center p-8 bg-white/5 rounded-2xl">
-                <h2 className="text-3xl font-bold text-yellow-400">SPI Mock Exam Simulation</h2>
-                <p className="text-lg text-white/80 max-w-2xl mx-auto mb-8">
+            <div className="flex flex-col items-center justify-center h-full text-center p-4 sm:p-8 bg-white/5 rounded-2xl">
+                <h2 className="text-2xl sm:text-3xl font-bold text-yellow-400">SPI Mock Exam Simulation</h2>
+                <p className="text-base sm:text-lg text-white/80 max-w-2xl mx-auto mb-6 sm:mb-8">
                     This is a full-length mock exam designed to simulate the official Sonography Principles & Instrumentation (SPI) test environment.
                 </p>
-                <div className="bg-gray-800/50 p-6 rounded-lg border border-white/10 text-left space-y-3 mb-8">
+                <div className="bg-gray-800/50 p-4 sm:p-6 rounded-lg border border-white/10 text-left space-y-3 mb-6 sm:mb-8 text-sm sm:text-base">
                     <p><strong><span className="text-yellow-300">Questions:</span></strong> {MOCK_EXAM_QUESTIONS.length} multiple-choice questions</p>
                     <p><strong><span className="text-yellow-300">Time Limit:</span></strong> 2 hours</p>
                     <p><strong><span className="text-yellow-300">Instructions:</span></strong> Answer each question to the best of your ability. You can flag questions to review later. Your score will be calculated upon completion.</p>
@@ -239,8 +239,8 @@ const SpiMockExamDemo: React.FC<SpiMockExamDemoProps> = ({ onNavigate }) => {
             </div>
             
             {showGrid && (
-                 <div className="absolute inset-0 bg-black/80 z-20 flex justify-center items-center" onClick={() => { playClick(); setShowGrid(false); }}>
-                    <div className="bg-gray-800 p-6 rounded-lg grid grid-cols-10 gap-2 max-w-2xl" onClick={e => e.stopPropagation()}>
+                 <div className="absolute inset-0 bg-black/80 z-20 flex justify-center items-center p-4" onClick={() => { playClick(); setShowGrid(false); }}>
+                    <div className="bg-gray-800 p-4 sm:p-6 rounded-lg grid grid-cols-5 sm:grid-cols-10 gap-2 max-w-2xl max-h-[80vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
                         {questions.map((_, index) => {
                             const isAnswered = userAnswers[index] !== null;
                             const isFlagged = flaggedQuestions.includes(index);
@@ -305,8 +305,8 @@ const SpiMockExamDemo: React.FC<SpiMockExamDemoProps> = ({ onNavigate }) => {
                 )}
             </div>
 
-            <div className="flex-shrink-0 flex justify-between items-center p-4 bg-gray-900/50 rounded-b-2xl border-t border-white/10">
-                <div className="flex gap-2">
+            <div className="flex-shrink-0 flex flex-col sm:flex-row justify-between items-center p-4 bg-gray-900/50 rounded-b-2xl border-t border-white/10 gap-4 sm:gap-0">
+                <div className="flex gap-2 w-full sm:w-auto justify-between sm:justify-start">
                     <ControlButton onClick={toggleFlag} secondary>
                         <span className={flaggedQuestions.includes(currentQuestionIndex) ? 'text-cyan-400' : ''}>
                            🚩 {flaggedQuestions.includes(currentQuestionIndex) ? 'Flagged' : 'Flag'}
@@ -314,7 +314,7 @@ const SpiMockExamDemo: React.FC<SpiMockExamDemoProps> = ({ onNavigate }) => {
                     </ControlButton>
                     <ControlButton onClick={() => { playClick(); setShowGrid(true); }} secondary>Grid</ControlButton>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex gap-2 w-full sm:w-auto justify-between sm:justify-end">
                     <ControlButton onClick={() => goToQuestion(currentQuestionIndex - 1)} disabled={currentQuestionIndex === 0} secondary>Previous</ControlButton>
                     {viewMode === 'exam' && currentQuestionIndex === questions.length - 1 ? (
                         <ControlButton onClick={() => {if(window.confirm('Finish exam?')) finishExam()}}>Finish Exam</ControlButton>

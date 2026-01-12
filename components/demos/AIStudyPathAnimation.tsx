@@ -58,7 +58,7 @@ const AIStudyPathAnimation: React.FC = () => {
     };
 
     return (
-        <div className="relative w-full h-72 bg-black/60 border border-white/10 rounded-2xl overflow-hidden flex flex-col items-center justify-center shadow-2xl backdrop-blur-sm">
+        <div className="relative w-full h-64 sm:h-72 bg-black/60 border border-white/10 rounded-2xl overflow-hidden flex flex-col items-center justify-center shadow-2xl backdrop-blur-sm">
             {/* Grid Background */}
             <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:30px_30px] pointer-events-none" />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/50 pointer-events-none" />

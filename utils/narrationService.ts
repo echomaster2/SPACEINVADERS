@@ -67,10 +67,22 @@ export const NarrationService = {
             globalCurrentSource.onended = null;
             globalCurrentSource = null;
         }
+        window.dispatchEvent(new CustomEvent('narration-ended'));
+    },
+
+    resume: async () => {
+        if (!globalAudioContext || globalAudioContext.state === 'closed') {
+            globalAudioContext = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 24000 });
+        }
+        if (globalAudioContext.state === 'suspended') {
+            await globalAudioContext.resume();
+        }
     },
 
     playBase64: async (base64Audio: string, onEnd?: () => void): Promise<void> => {
         NarrationService.stopAll();
+
+        window.dispatchEvent(new CustomEvent('narration-started'));
 
         if (!globalAudioContext || globalAudioContext.state === 'closed') {
             globalAudioContext = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 24000 });
@@ -98,6 +110,7 @@ export const NarrationService = {
                     globalCurrentSource = null;
                 }
                 onEnd?.();
+                window.dispatchEvent(new CustomEvent('narration-ended'));
                 resolve();
             }, (buffer.duration * 1000) + 1000);
 
@@ -107,6 +120,7 @@ export const NarrationService = {
                     globalCurrentSource = null;
                 }
                 onEnd?.();
+                window.dispatchEvent(new CustomEvent('narration-ended'));
                 resolve();
             };
 
@@ -115,6 +129,7 @@ export const NarrationService = {
             } catch (e) {
                 clearTimeout(timeout);
                 onEnd?.();
+                window.dispatchEvent(new CustomEvent('narration-ended'));
                 resolve();
             }
         });

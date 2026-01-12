@@ -95,7 +95,7 @@ const AirlockDoor = ({ isOpening }: { isOpening: boolean }) => (
 );
 
 const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) => {
-    const [stage, setStage] = useState<'boot' | 'narrative' | 'airlock'>('boot');
+    const [stage, setStage] = useState<'awaiting_input' | 'boot' | 'narrative' | 'airlock'>('awaiting_input');
     const [isAirlockOpening, setIsAirlockOpening] = useState(false);
     const [bootIndex, setBootIndex] = useState(-1);
     const [chapterIndex, setChapterIndex] = useState(0);
@@ -107,6 +107,15 @@ const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) => {
 
     const clearFailsafe = () => {
         if (failsafeRef.current) clearTimeout(failsafeRef.current);
+    };
+
+    const handleStart = async () => {
+        try {
+            playClick();
+            await NarrationService.resume();
+        } catch (e) {
+        }
+        setStage('boot');
     };
 
     useEffect(() => {
@@ -192,6 +201,34 @@ const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) => {
             </button>
 
             <AnimatePresence>
+                {stage === 'awaiting_input' && (
+                    <motion.div
+                        key="awaiting_input"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0, scale: 1.1, filter: 'blur(10px)' }}
+                        className="relative z-10 flex flex-col items-center justify-center space-y-12"
+                    >
+                        <div className="relative">
+                             <div className="absolute -inset-10 bg-[var(--gold)]/10 blur-[40px] rounded-full animate-pulse" />
+                             <EchoBotMascot size={120} isThinking={true} />
+                        </div>
+                        
+                        <div className="text-center space-y-4">
+                            <h2 className="text-white text-xl font-black tracking-[0.5em] uppercase">System Ready</h2>
+                            <p className="text-white/40 text-xs font-mono uppercase tracking-widest">Touch to initialize neural link</p>
+                        </div>
+
+                        <button
+                            onClick={handleStart}
+                            className="group relative px-12 py-4 bg-white/5 border border-white/10 rounded-full overflow-hidden transition-all hover:border-[var(--gold)] hover:bg-[var(--gold)]/10"
+                        >
+                            <div className="absolute inset-0 bg-[var(--gold)]/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
+                            <span className="relative z-10 text-[var(--gold)] text-xs font-black tracking-[0.3em] uppercase group-hover:text-white">Initialize</span>
+                        </button>
+                    </motion.div>
+                )}
+
                 {stage === 'boot' && (
                     <motion.div 
                         key="boot"

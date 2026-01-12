@@ -101,8 +101,8 @@ const MicrobubblePhysicsSection: React.FC = () => {
                     </div>
                 </div>
                 <div className="w-full md:w-1/3 flex flex-col justify-center">
-                    <label className="block text-white/80 mb-2">Mechanical Index (MI)</label>
-                    <input type="range" min="0.1" max="1.5" step="0.1" value={mi} onChange={e => setMi(Number(e.target.value))} className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-yellow-400" />
+                    <label className="block text-[10px] sm:text-xs font-black text-white/40 uppercase tracking-widest mb-2">Mechanical Index (MI)</label>
+                    <input type="range" min="0.1" max="1.5" step="0.1" value={mi} onChange={e => setMi(Number(e.target.value))} className="w-full h-1.5 sm:h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-yellow-400" />
                     <div className="text-center mt-2 font-mono text-lg text-yellow-400">{mi.toFixed(1)}</div>
                      <div className="bg-white/10 p-4 rounded-lg mt-4 text-center">
                         <p className={`text-lg font-bold ${infoText.color}`}>{infoText.title}</p>
@@ -124,7 +124,7 @@ const HarmonicImagingSection: React.FC = () => {
             description="Contrast Harmonic Imaging allows for much better visualization of blood flow. It works by filtering out the fundamental frequency where tissue clutter is most prominent."
         >
             <div className="flex flex-col md:flex-row gap-6">
-                <div className="w-full md:w-2/3 h-80 rounded-[2rem] relative overflow-hidden group border border-white/10 bg-black shadow-2xl">
+                <div className="w-full md:w-2/3 h-64 sm:h-80 rounded-2xl sm:rounded-[2rem] relative overflow-hidden group border border-white/10 bg-black shadow-2xl">
                     {/* 1. Base Tissue / Background */}
                     <div className={`absolute inset-0 bg-gray-900 transition-colors duration-700 ${mode === 'harmonic' ? 'bg-black' : 'bg-gray-900'}`}></div>
                     
@@ -211,7 +211,7 @@ const HarmonicImagingSection: React.FC = () => {
 
                 {/* Controls */}
                 <div className="w-full md:w-1/3 flex flex-col justify-center gap-4">
-                    <div className="bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+                    <div className="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-6 shadow-xl">
                         <h4 className="text-xs font-black text-white/40 uppercase tracking-[0.2em] mb-4 text-center">Receiver Mode</h4>
                         <div className="space-y-2">
                             <ControlButton onClick={() => setMode('fundamental')} secondary={mode !== 'fundamental'} fullWidth>
@@ -270,7 +270,7 @@ const ClinicalSimulationSection: React.FC = () => {
             description="Contrast-Enhanced Ultrasound (CEUS) is powerful for characterizing lesions. Observe how the enhancement pattern of a lesion changes over different phases after contrast injection."
         >
             <div className="flex flex-col md:flex-row gap-6">
-                <div className="w-full md:w-2/3 h-80 bg-gray-600 rounded-xl relative overflow-hidden p-4">
+                <div className="w-full md:w-2/3 h-64 sm:h-80 bg-gray-600 rounded-xl relative overflow-hidden p-4">
                     {/* Liver Parenchyma */}
                     <div className="absolute inset-0 bg-gray-600"></div>
                     {/* Lesion */}

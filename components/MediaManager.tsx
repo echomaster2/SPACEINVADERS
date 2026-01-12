@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MediaAsset, SystemMediaConfig, ActiveView } from '../types';
-import { getVaultItem, setVaultItem, setCachedAudio, getAllVaultKeys } from '../utils/db';
+import { getVaultItem, setVaultItem, setCachedAudio, getCachedAudio, getAllVaultKeys } from '../utils/db';
 import { encode } from '../utils/audio';
 import ControlButton from './demos/ControlButton';
 // Import SpeakerWaveIcon from local Icons file
@@ -28,6 +28,56 @@ const MediaManager: React.FC<MediaManagerProps> = ({ onClose }) => {
     });
     const [isUploading, setIsUploading] = useState(false);
     const { playClick, playSuccess, playError } = useSound();
+    const [previewAudio, setPreviewAudio] = useState<HTMLAudioElement | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (previewAudio) {
+                previewAudio.pause();
+                setPreviewAudio(null);
+            }
+        };
+    }, [previewAudio]);
+
+    const playPreview = async (asset: MediaAsset) => {
+        try {
+            if (previewAudio) {
+                previewAudio.pause();
+                setPreviewAudio(null);
+            }
+
+            const base64 = await getCachedAudio(asset.blobKey);
+            if (!base64) {
+                playError();
+                return;
+            }
+
+            // Create a Blob URL for playback
+            const byteCharacters = atob(base64);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) {
+                byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            const byteArray = new Uint8Array(byteNumbers);
+            const blob = new Blob([byteArray], { type: 'audio/mpeg' }); // Assume MP3/audio
+            const url = URL.createObjectURL(blob);
+
+            const audio = new Audio(url);
+            audio.volume = 0.5;
+            audio.play();
+            setPreviewAudio(audio);
+            
+            audio.onended = () => {
+                URL.revokeObjectURL(url);
+                setPreviewAudio(null);
+            };
+
+        } catch (err) {
+            console.error("Preview failed", err);
+            playError();
+        }
+    };
+
 
     useEffect(() => {
         const loadMedia = async () => {
@@ -112,7 +162,7 @@ const MediaManager: React.FC<MediaManagerProps> = ({ onClose }) => {
     };
 
     const viewOptions: (keyof SystemMediaConfig['screenTracks'])[] = [
-        'startup', 'dashboard', 'module', 'dossier', 'archive', 'comms', 'admin'
+        'global', 'startup', 'dashboard', 'module', 'dossier', 'archive', 'comms', 'admin'
     ];
 
     return (
@@ -164,6 +214,11 @@ const MediaManager: React.FC<MediaManagerProps> = ({ onClose }) => {
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        {asset.type === 'audio' && (
+                                            <button onClick={() => playPreview(asset)} className="w-8 h-8 rounded-lg bg-[var(--gold)]/10 text-[var(--gold)] flex items-center justify-center hover:bg-[var(--gold)]/20 transition-all">
+                                                <PlayIcon className="w-4 h-4" />
+                                            </button>
+                                        )}
                                         <button onClick={() => deleteAsset(asset.id)} className="w-8 h-8 rounded-lg bg-red-500/10 text-red-500 flex items-center justify-center hover:bg-red-500/20 transition-all">
                                             <TrashIcon className="w-4 h-4" />
                                         </button>
@@ -189,9 +244,20 @@ const MediaManager: React.FC<MediaManagerProps> = ({ onClose }) => {
                                 <div key={view} className="space-y-3">
                                     <div className="flex justify-between items-end">
                                         <span className="text-[9px] font-black text-[var(--gold)] uppercase tracking-[0.3em]">{view} broadcast</span>
-                                        {config.screenTracks[view] && (
-                                            <button onClick={() => mapAssetToView(view, null)} className="text-[8px] text-red-500/60 uppercase hover:text-red-500 transition-colors">Detach Signal</button>
-                                        )}
+                                        <div className="flex items-center gap-2">
+                                            {config.screenTracks[view] && (
+                                                <>
+                                                    <button onClick={() => {
+                                                        const asset = assets.find(a => a.id === config.screenTracks[view]);
+                                                        if (asset) playPreview(asset);
+                                                    }} className="text-[8px] text-[var(--gold)]/60 uppercase hover:text-[var(--gold)] transition-colors">
+                                                        Preview
+                                                    </button>
+                                                    <span className="text-white/10">|</span>
+                                                    <button onClick={() => mapAssetToView(view, null)} className="text-[8px] text-red-500/60 uppercase hover:text-red-500 transition-colors">Detach</button>
+                                                </>
+                                            )}
+                                        </div>
                                     </div>
                                     <select 
                                         className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-[10px] font-mono text-white/80 focus:border-[var(--gold)]/50 focus:outline-none appearance-none"

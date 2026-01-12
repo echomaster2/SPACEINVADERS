@@ -107,6 +107,14 @@ const IntakeForm: React.FC<IntakeFormProps> = ({ onClose }) => {
     const [bioDob, setBioDob] = useState(userProfile?.dob || '');
     const [bioSign, setBioSign] = useState(userProfile?.sunSign || '');
 
+    React.useEffect(() => {
+        if (userProfile) {
+            setBioName(userProfile.name || '');
+            setBioDob(userProfile.dob || '');
+            setBioSign(userProfile.sunSign || '');
+        }
+    }, [userProfile]);
+
     const [generatedPath, setGeneratedPath] = useState<AIStudyPath | null>(null);
     const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -207,38 +215,38 @@ const IntakeForm: React.FC<IntakeFormProps> = ({ onClose }) => {
                         className="bg-[#0a0a0c] border border-white/10 rounded-[2.5rem] w-full max-w-xl overflow-hidden shadow-[0_0_100px_rgba(0,0,0,1)] relative"
                     >
                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[var(--gold)] to-transparent opacity-40 shadow-[0_0_20px_var(--gold)]" />
-                        <div className="p-10 space-y-8">
+                        <div className="p-6 sm:p-10 space-y-6 sm:space-y-8">
                             <header>
-                                <span className="text-[10px] font-black text-[var(--gold)] uppercase tracking-[0.4em] mb-2 block">Protocol: StudyAlign Integration</span>
-                                <h2 className="text-2xl font-black text-white uppercase tracking-tighter">Biometric Synchronicity</h2>
-                                <p className="text-xs text-white/40 leading-relaxed mt-2 font-medium italic">"Calibrate your neural chronotype to optimize study windows and cognitive load."</p>
+                                <span className="text-[10px] sm:text-xs font-black text-[var(--gold)] uppercase tracking-[0.4em] mb-2 block">Protocol: StudyAlign Integration</span>
+                                <h2 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tighter">Biometric Synchronicity</h2>
+                                <p className="text-[10px] sm:text-xs text-white/40 leading-relaxed mt-2 font-medium italic">"Calibrate your neural chronotype to optimize study windows and cognitive load."</p>
                             </header>
 
-                            <div className="space-y-5">
+                            <div className="space-y-4 sm:space-y-5">
                                 <div>
-                                    <label className="block text-[8px] font-mono text-white/30 uppercase tracking-[0.3em] mb-2">Subject Identifier</label>
+                                    <label className="block text-[10px] sm:text-xs font-mono text-white/30 uppercase tracking-[0.3em] mb-2">Subject Identifier</label>
                                     <input 
                                         value={bioName}
                                         onChange={e => setBioName(e.target.value)}
                                         placeholder="Enter Full Name..."
-                                        className="w-full bg-black/60 border border-white/10 rounded-xl p-4 text-white font-black tracking-widest focus:border-[var(--gold)]/50 focus:outline-none shadow-inner"
+                                        className="w-full bg-black/60 border border-white/10 rounded-xl p-4 text-sm text-white font-black tracking-widest focus:border-[var(--gold)]/50 focus:outline-none shadow-inner min-h-[44px]"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-[8px] font-mono text-white/30 uppercase tracking-[0.3em] mb-2">Temporal Marker (DOB)</label>
+                                    <label className="block text-[10px] sm:text-xs font-mono text-white/30 uppercase tracking-[0.3em] mb-2">Temporal Marker (DOB)</label>
                                     <input 
                                         type="date"
                                         value={bioDob}
                                         onChange={e => setBioDob(e.target.value)}
-                                        className="w-full bg-black/60 border border-white/10 rounded-xl p-4 text-white font-mono focus:border-[var(--gold)]/50 focus:outline-none shadow-inner [color-scheme:dark]"
+                                        className="w-full bg-black/60 border border-white/10 rounded-xl p-4 text-sm text-white font-mono focus:border-[var(--gold)]/50 focus:outline-none shadow-inner [color-scheme:dark] min-h-[44px]"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-[8px] font-mono text-white/30 uppercase tracking-[0.3em] mb-2">Atmospheric Sector (Sun Sign)</label>
+                                    <label className="block text-[10px] sm:text-xs font-mono text-white/30 uppercase tracking-[0.3em] mb-2">Atmospheric Sector (Sun Sign)</label>
                                     <select 
                                         value={bioSign}
                                         onChange={e => setBioSign(e.target.value)}
-                                        className="w-full bg-black/60 border border-white/10 rounded-xl p-4 text-white font-bold uppercase tracking-widest focus:border-[var(--gold)]/50 focus:outline-none shadow-inner appearance-none"
+                                        className="w-full bg-black/60 border border-white/10 rounded-xl p-4 text-sm text-white font-bold uppercase tracking-widest focus:border-[var(--gold)]/50 focus:outline-none shadow-inner appearance-none min-h-[44px]"
                                     >
                                         <option value="">Select Alignment...</option>
                                         {SUN_SIGNS.map(s => <option key={s} value={s}>{s}</option>)}
@@ -268,8 +276,8 @@ const IntakeForm: React.FC<IntakeFormProps> = ({ onClose }) => {
                                 <motion.div key={`step-${quizStep}`} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
                                     <header className="flex justify-between items-center mb-10">
                                         <div>
-                                            <span className="text-[10px] font-black text-cyan-400 uppercase tracking-[0.4em] mb-2 block">Diagnostic Protocol</span>
-                                            <h2 className="text-xl font-black text-white uppercase tracking-widest">Calibration {quizStep + 1} / {DIAGNOSTIC_QUIZ.length}</h2>
+                                            <span className="text-[10px] sm:text-xs font-black text-cyan-400 uppercase tracking-[0.4em] mb-2 block">Diagnostic Protocol</span>
+                                            <h2 className="text-xl sm:text-2xl font-black text-white uppercase tracking-widest">Calibration {quizStep + 1} / {DIAGNOSTIC_QUIZ.length}</h2>
                                         </div>
                                         <div className="flex gap-1.5">
                                             {DIAGNOSTIC_QUIZ.map((_, i) => (
@@ -287,14 +295,14 @@ const IntakeForm: React.FC<IntakeFormProps> = ({ onClose }) => {
                                             <button
                                                 key={opt.key}
                                                 onClick={() => handleAnswer(opt.value)}
-                                                className="w-full text-left p-5 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-cyan-400/40 transition-all group flex items-start gap-5"
+                                                className="w-full text-left p-5 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.05] hover:border-cyan-400/40 transition-all group flex items-start gap-5 min-h-[44px]"
                                             >
-                                                <div className="w-10 h-10 rounded-xl bg-black border border-white/10 flex items-center justify-center font-mono text-xs text-white/40 group-hover:text-cyan-400 group-hover:border-cyan-400/40 transition-colors shrink-0">
+                                                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-black border border-white/10 flex items-center justify-center font-mono text-xs sm:text-sm text-white/40 group-hover:text-cyan-400 group-hover:border-cyan-400/40 transition-colors shrink-0">
                                                     {opt.key}
                                                 </div>
                                                 <div className="min-w-0">
-                                                    <span className="block text-xs font-black uppercase tracking-wider text-white/80 group-hover:text-white mb-1">{opt.label}</span>
-                                                    {opt.sublabel && <span className="block text-[10px] text-white/20 group-hover:text-white/40 leading-tight transition-colors">{opt.sublabel}</span>}
+                                                    <span className="block text-xs sm:text-sm font-black uppercase tracking-wider text-white/80 group-hover:text-white mb-1">{opt.label}</span>
+                                                    {opt.sublabel && <span className="block text-[10px] sm:text-xs text-white/20 group-hover:text-white/40 leading-tight transition-colors">{opt.sublabel}</span>}
                                                 </div>
                                             </button>
                                         ))}
@@ -310,7 +318,7 @@ const IntakeForm: React.FC<IntakeFormProps> = ({ onClose }) => {
                                             <SparklesIcon className="w-5 h-5 text-cyan-400 animate-pulse" />
                                             Forging Study Vector
                                         </h3>
-                                        <p className="text-[10px] text-white/20 font-mono uppercase tracking-[0.3em]">Synapsing_Acoustic_Archives.bin</p>
+                                        <p className="text-[10px] sm:text-xs text-white/20 font-mono uppercase tracking-[0.3em]">Synapsing_Acoustic_Archives.bin</p>
                                     </div>
                                 </motion.div>
                             )}
@@ -320,7 +328,7 @@ const IntakeForm: React.FC<IntakeFormProps> = ({ onClose }) => {
                                     <div className="w-24 h-24 bg-red-500/10 rounded-full flex items-center justify-center text-red-500 mx-auto border border-red-500/20">
                                         <TargetIcon className="w-12 h-12" />
                                     </div>
-                                    <h3 className="text-xl font-black text-white uppercase tracking-widest">Neural Link Severed</h3>
+                                    <h3 className="text-xl sm:text-2xl font-black text-white uppercase tracking-widest">Neural Link Severed</h3>
                                     <ControlButton onClick={() => setView('bio')} fullWidth className="h-12">Restart Diagnostic</ControlButton>
                                 </motion.div>
                             )}
@@ -332,7 +340,7 @@ const IntakeForm: React.FC<IntakeFormProps> = ({ onClose }) => {
                     <motion.div 
                         initial={{ opacity: 0, scale: 0.9, y: 30 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
-                        className="bg-[#020204] border border-cyan-400/30 rounded-[4rem] w-full max-w-2xl overflow-hidden shadow-[0_0_120px_rgba(6,182,212,0.3)] relative flex flex-col items-center text-center p-12"
+                        className="bg-[#020204] border border-cyan-400/30 rounded-[4rem] w-full max-w-2xl overflow-hidden shadow-[0_0_120px_rgba(6,182,212,0.3)] relative flex flex-col items-center text-center p-6 sm:p-12"
                     >
                          <div className="absolute top-0 left-0 w-full h-1 bg-cyan-400 shadow-[0_0_20px_#06b6d4]" />
                          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.05)_0%,transparent_80%)] pointer-events-none" />

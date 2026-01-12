@@ -32,11 +32,11 @@ const Footer: React.FC = () => {
           {/* Navigation */}
           <div>
             <h4 className="text-[10px] font-black text-white/20 uppercase tracking-[0.3em] mb-6">Archive Access</h4>
-            <ul className="space-y-3 text-xs font-bold text-white/50">
-              <li><a href="#" className="hover:text-[var(--gold)] transition-colors">Course Library</a></li>
-              <li><a href="#" className="hover:text-[var(--gold)] transition-colors">Study Planner</a></li>
-              <li><a href="#" className="hover:text-[var(--gold)] transition-colors">SPI Mock Exam</a></li>
-              <li><a href="#" className="hover:text-[var(--gold)] transition-colors">Neural Glossary</a></li>
+            <ul className="space-y-4 text-xs font-bold text-white/50">
+              <li><a href="#" className="block py-1 hover:text-[var(--gold)] transition-colors">Course Library</a></li>
+              <li><a href="#" className="block py-1 hover:text-[var(--gold)] transition-colors">Study Planner</a></li>
+              <li><a href="#" className="block py-1 hover:text-[var(--gold)] transition-colors">SPI Mock Exam</a></li>
+              <li><a href="#" className="block py-1 hover:text-[var(--gold)] transition-colors">Neural Glossary</a></li>
             </ul>
           </div>
 

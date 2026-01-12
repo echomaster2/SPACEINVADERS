@@ -30,7 +30,7 @@ const LectureManager: React.FC<LectureManagerProps> = ({ title, description, onC
     const [narrating, setNarrating] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [muted, setMuted] = useState(false);
-    const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+    const [isAutoPlaying, setIsAutoPlaying] = useState(false);
     const isAutoPlayingRef = React.useRef(isAutoPlaying);
 
     useEffect(() => {
@@ -310,49 +310,49 @@ const LectureManager: React.FC<LectureManagerProps> = ({ title, description, onC
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[550] bg-black/95 backdrop-blur-xl flex flex-col"
         >
-            <header className="p-6 border-b border-white/10 flex items-center justify-between bg-black/40">
-                <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-[var(--gold)]/10 flex items-center justify-center text-[var(--gold)]">
-                        <BrainIcon className="w-6 h-6" />
+            <header className="p-4 sm:p-6 border-b border-white/10 flex items-center justify-between bg-black/40">
+                <div className="flex items-center gap-3 sm:gap-4">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[var(--gold)]/10 flex items-center justify-center text-[var(--gold)]">
+                        <BrainIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <div>
-                        <h2 className="text-white font-black uppercase tracking-wider text-sm md:text-base">Neural Lecture: {title}</h2>
-                        <div className="flex gap-2 mt-1">
+                        <h2 className="text-white font-black uppercase tracking-wider text-xs sm:text-sm md:text-base line-clamp-1">Neural Lecture: {title}</h2>
+                        <div className="flex gap-1.5 sm:gap-2 mt-1">
                             {[0,1,2,3,4].map(s => (
-                                <div key={s} className={`h-1 w-8 rounded-full transition-colors ${s <= step ? 'bg-[var(--gold)]' : 'bg-white/10'}`} />
+                                <div key={s} className={`h-1 w-6 sm:w-8 rounded-full transition-colors ${s <= step ? 'bg-[var(--gold)]' : 'bg-white/10'}`} />
                             ))}
                         </div>
                     </div>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 sm:gap-3">
                     <button 
                         onClick={() => setIsAutoPlaying(!isAutoPlaying)}
-                        className={`p-2 rounded-lg transition-all flex items-center gap-2 ${isAutoPlaying ? 'bg-[var(--gold)]/20 text-[var(--gold)]' : 'bg-white/5 text-white/40 hover:text-white hover:bg-white/10'}`}
+                        className={`p-1.5 sm:p-2 rounded-lg transition-all flex items-center gap-2 ${isAutoPlaying ? 'bg-[var(--gold)]/20 text-[var(--gold)]' : 'bg-white/5 text-white/40 hover:text-white hover:bg-white/10'}`}
                         title={isAutoPlaying ? "Pause Auto-Advance" : "Enable Auto-Advance"}
                     >
-                        {isAutoPlaying ? <PauseIcon className="w-4 h-4" /> : <PlayIcon className="w-4 h-4" />}
-                        <span className="text-[10px] font-black uppercase tracking-widest hidden md:inline">
+                        {isAutoPlaying ? <PauseIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <PlayIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
+                        <span className="text-[10px] font-black uppercase tracking-widest hidden sm:inline">
                             {isAutoPlaying ? "Auto" : "Manual"}
                         </span>
                     </button>
 
                     <button 
                         onClick={() => setMuted(!muted)} 
-                        className={`p-2 hover:bg-white/10 rounded-full transition-colors ${muted ? 'text-white/50' : 'text-white'}`}
+                        className={`p-1.5 sm:p-2 hover:bg-white/10 rounded-full transition-colors ${muted ? 'text-white/50' : 'text-white'}`}
                         title={muted ? "Unmute" : "Mute"}
                     >
-                        {muted ? <SpeakerXMarkIcon className="w-6 h-6" /> : <SpeakerWaveIcon className="w-6 h-6" />}
+                        {muted ? <SpeakerXMarkIcon className="w-5 h-5 sm:w-6 sm:h-6" /> : <SpeakerWaveIcon className="w-5 h-5 sm:w-6 sm:h-6" />}
                     </button>
 
-                    <div className="w-px h-8 bg-white/10 mx-1" />
+                    <div className="w-px h-6 sm:h-8 bg-white/10 mx-0.5 sm:mx-1" />
 
-                    <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-full transition-colors text-white">
-                        <XMarkIcon className="w-6 h-6" />
+                    <button onClick={onClose} className="p-1.5 sm:p-2 hover:bg-white/10 rounded-full transition-colors text-white">
+                        <XMarkIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </button>
                 </div>
             </header>
 
-            <main className="flex-grow p-6 md:p-12 overflow-y-auto flex flex-col items-center">
+            <main className="flex-grow p-4 sm:p-6 md:p-12 overflow-y-auto flex flex-col items-center">
                 <div className="w-full max-w-4xl">
                     <AnimatePresence mode="wait">
                         <motion.div
@@ -368,11 +368,11 @@ const LectureManager: React.FC<LectureManagerProps> = ({ title, description, onC
                 </div>
             </main>
 
-            <footer className="p-6 border-t border-white/10 bg-black/40 flex justify-between items-center">
+            <footer className="p-4 sm:p-6 border-t border-white/10 bg-black/40 flex justify-between items-center">
                 <button 
                     onClick={prevStep} 
                     disabled={step === 0}
-                    className={`px-6 py-3 rounded-xl font-black uppercase tracking-widest text-xs transition-colors ${step === 0 ? 'opacity-0 pointer-events-none' : 'bg-white/5 hover:bg-white/10 text-white'}`}
+                    className={`px-4 py-2 sm:px-6 sm:py-3 rounded-xl font-black uppercase tracking-widest text-[10px] sm:text-xs transition-colors ${step === 0 ? 'opacity-0 pointer-events-none' : 'bg-white/5 hover:bg-white/10 text-white'}`}
                 >
                     Previous
                 </button>
@@ -380,14 +380,14 @@ const LectureManager: React.FC<LectureManagerProps> = ({ title, description, onC
                 {step < 4 ? (
                     <button 
                         onClick={nextStep}
-                        className="flex items-center gap-2 px-8 py-3 bg-[var(--gold)] text-black rounded-xl font-black uppercase tracking-widest text-xs hover:bg-[var(--gold)]/90 transition-all hover:scale-105"
+                        className="flex items-center gap-2 px-5 py-2 sm:px-8 sm:py-3 bg-[var(--gold)] text-black rounded-xl font-black uppercase tracking-widest text-[10px] sm:text-xs hover:bg-[var(--gold)]/90 transition-all hover:scale-105"
                     >
                         Next Phase <ChevronRightIcon className="w-3 h-3" />
                     </button>
                 ) : (
                     <button 
                         onClick={onClose}
-                        className="px-8 py-3 bg-green-500 text-black rounded-xl font-black uppercase tracking-widest text-xs hover:bg-green-400 transition-all hover:scale-105"
+                        className="px-5 py-2 sm:px-8 sm:py-3 bg-green-500 text-black rounded-xl font-black uppercase tracking-widest text-[10px] sm:text-xs hover:bg-green-400 transition-all hover:scale-105"
                     >
                         Complete Session
                     </button>

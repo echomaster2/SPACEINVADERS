@@ -47,25 +47,25 @@ const DopplerEquationLab: React.FC = () => {
             title="Interactive Doppler Principle Lab"
             description="The Doppler Effect causes a change in frequency when sound reflects off moving blood cells. We use the acronym BART: Blue Away, Red Towards."
         >
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
                 {/* Visual Simulation Pane */}
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-3 sm:gap-4">
                     {/* Vessel View */}
-                    <div className="relative h-64 bg-black rounded-xl overflow-hidden border-2 border-white/10 shadow-inner">
+                    <div className="relative h-56 sm:h-72 bg-black rounded-xl overflow-hidden border-2 border-white/10 shadow-inner">
                         {/* Background Tissue */}
                         <div className="absolute inset-0 bg-gray-900 opacity-50" style={{ backgroundImage: 'radial-gradient(#333 1px, transparent 1px)', backgroundSize: '10px 10px' }}></div>
                         
                         {/* Transducer & Beam */}
-                        <div className="absolute top-0 right-10 w-20 h-10 bg-gray-400 rounded-b-lg z-20 flex justify-center items-center border-b-2 border-gray-500">
-                            <div className="w-16 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+                        <div className="absolute top-0 right-10 w-16 h-8 sm:w-20 sm:h-10 bg-gray-400 rounded-b-lg z-20 flex justify-center items-center border-b-2 border-gray-500">
+                            <div className="w-12 h-1.5 sm:w-16 sm:h-2 bg-yellow-400 rounded-full animate-pulse"></div>
                         </div>
                         {/* Beam Path */}
-                        <div className="absolute top-10 right-20 w-[2px] h-[300px] bg-yellow-400/30 origin-top transform rotate-[30deg] z-10"></div>
+                        <div className="absolute top-8 sm:top-10 right-16 sm:right-20 w-[2px] h-[300px] bg-yellow-400/30 origin-top transform rotate-[30deg] z-10"></div>
 
                         {/* Vessel */}
-                        <div className="absolute top-1/2 left-0 right-0 h-24 -translate-y-1/2 bg-gray-800/80 border-y-2 border-gray-600 flex items-center overflow-hidden">
+                        <div className="absolute top-1/2 left-0 right-0 h-20 sm:h-28 -translate-y-1/2 bg-gray-800/80 border-y-2 border-gray-600 flex items-center overflow-hidden">
                             {/* Direction Arrow Background */}
-                            <div className={`absolute inset-0 flex items-center justify-center opacity-10 font-black text-9xl select-none ${color}`}>
+                            <div className={`absolute inset-0 flex items-center justify-center opacity-10 font-black text-6xl sm:text-9xl select-none ${color}`}>
                                 {direction === 'towards' ? '→' : '←'}
                             </div>
 
@@ -73,7 +73,7 @@ const DopplerEquationLab: React.FC = () => {
                             {Array.from({ length: 15 }).map((_, i) => (
                                 <motion.div
                                     key={i}
-                                    className={`absolute w-3 h-3 rounded-full shadow-sm ${direction === 'towards' ? 'bg-red-500 shadow-red-500/50' : 'bg-blue-500 shadow-blue-500/50'}`}
+                                    className={`absolute w-2 h-2 sm:w-3 sm:h-3 rounded-full shadow-sm ${direction === 'towards' ? 'bg-red-500 shadow-red-500/50' : 'bg-blue-500 shadow-blue-500/50'}`}
                                     initial={{ x: direction === 'towards' ? -20 : 400, opacity: 0 }}
                                     animate={{ 
                                         x: direction === 'towards' ? 400 : -20,
@@ -91,13 +91,13 @@ const DopplerEquationLab: React.FC = () => {
                         </div>
                         
                         {/* Labels */}
-                        <div className="absolute bottom-2 left-2 text-xs text-white/50 font-mono">
+                        <div className="absolute bottom-2 left-2 text-[10px] sm:text-xs text-white/50 font-mono">
                             Vessel Flow: <span className={color}>{direction.toUpperCase()}</span> Probe
                         </div>
                     </div>
 
                     {/* Spectral Display Visual */}
-                    <div className="h-32 bg-black rounded-xl border border-white/20 relative overflow-hidden">
+                    <div className="h-40 sm:h-48 bg-black rounded-xl border border-white/20 relative overflow-hidden">
                         {/* Grid */}
                         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:20px_20px]" />
                         
@@ -117,33 +117,33 @@ const DopplerEquationLab: React.FC = () => {
                             />
                         </svg>
 
-                        <div className="absolute top-2 right-2 bg-gray-900/80 px-2 py-1 rounded text-xs border border-white/10">
+                        <div className="absolute top-2 right-2 bg-gray-900/80 px-2 py-1 rounded text-[10px] sm:text-xs border border-white/10">
                             <span className="text-white/60">Shift:</span> <span className={`font-mono font-bold ${color}`}>{dopplerShiftHz > 0 ? '+' : ''}{dopplerShiftHz.toFixed(0)} Hz</span>
                         </div>
-                        <div className="absolute bottom-1 left-2 text-[10px] text-white/30">SPECTRAL DISPLAY</div>
+                        <div className="absolute bottom-1 left-2 text-[9px] sm:text-[10px] text-white/30">SPECTRAL DISPLAY</div>
                     </div>
                 </div>
 
                 {/* Controls & Explanation */}
-                <div className="flex flex-col justify-center space-y-6">
-                    <div className="bg-white/5 p-6 rounded-xl border border-white/10">
-                        <h4 className="font-bold text-lg text-white mb-4">1. Control Blood Flow</h4>
-                        <div className="flex gap-4 mb-6">
+                <div className="flex flex-col justify-center space-y-4 sm:space-y-6">
+                    <div className="bg-white/5 p-4 sm:p-6 rounded-xl border border-white/10">
+                        <h4 className="font-bold text-base sm:text-lg text-white mb-4">1. Control Blood Flow</h4>
+                        <div className="flex gap-3 sm:gap-4 mb-4 sm:mb-6">
                             <button 
                                 onClick={() => setDirection('towards')}
-                                className={`flex-1 p-4 rounded-xl border-2 transition-all flex flex-col items-center gap-2 ${direction === 'towards' ? 'bg-red-500/20 border-red-500 text-white' : 'bg-black border-white/10 text-white/50 hover:bg-white/5'}`}
+                                className={`flex-1 p-3 sm:p-4 rounded-xl border-2 transition-all flex flex-col items-center gap-2 ${direction === 'towards' ? 'bg-red-500/20 border-red-500 text-white' : 'bg-black border-white/10 text-white/50 hover:bg-white/5'}`}
                             >
-                                <span className="text-2xl">🛑</span>
-                                <span className="font-bold uppercase text-xs tracking-wider">Towards Probe</span>
-                                <span className="text-[10px] opacity-70">(Positive Shift)</span>
+                                <span className="text-xl sm:text-2xl">🛑</span>
+                                <span className="font-bold uppercase text-[10px] sm:text-xs tracking-wider">Towards Probe</span>
+                                <span className="text-[9px] sm:text-[10px] opacity-70">(Positive Shift)</span>
                             </button>
                             <button 
                                 onClick={() => setDirection('away')}
-                                className={`flex-1 p-4 rounded-xl border-2 transition-all flex flex-col items-center gap-2 ${direction === 'away' ? 'bg-blue-500/20 border-blue-500 text-white' : 'bg-black border-white/10 text-white/50 hover:bg-white/5'}`}
+                                className={`flex-1 p-3 sm:p-4 rounded-xl border-2 transition-all flex flex-col items-center gap-2 ${direction === 'away' ? 'bg-blue-500/20 border-blue-500 text-white' : 'bg-black border-white/10 text-white/50 hover:bg-white/5'}`}
                             >
-                                <span className="text-2xl">🔷</span>
-                                <span className="font-bold uppercase text-xs tracking-wider">Away From Probe</span>
-                                <span className="text-[10px] opacity-70">(Negative Shift)</span>
+                                <span className="text-xl sm:text-2xl">🔷</span>
+                                <span className="font-bold uppercase text-[10px] sm:text-xs tracking-wider">Away From Probe</span>
+                                <span className="text-[9px] sm:text-[10px] opacity-70">(Negative Shift)</span>
                             </button>
                         </div>
 
@@ -210,39 +210,39 @@ const DopplerModesSection: React.FC = () => {
             title="Doppler Modes Explained"
             description="Each Doppler mode has unique advantages. In this interactive lab, drag the Pulsed Wave (PW) sample gate. Notice how a spectral waveform ONLY appears when the gate is correctly placed inside the vessel, demonstrating the principle of range resolution."
         >
-            <div className="flex flex-col lg:flex-row gap-6">
+            <div className="flex flex-col lg:flex-row gap-4 sm:gap-6">
                  <div className="w-full lg:w-1/3 flex flex-col gap-2">
-                    <h4 className="text-white/80 mb-2 text-center text-sm font-bold uppercase tracking-wider">Select Mode</h4>
+                    <h4 className="text-white/80 mb-2 text-center text-xs sm:text-sm font-bold uppercase tracking-wider">Select Mode</h4>
                     <div className="grid grid-cols-2 lg:grid-cols-1 gap-2">
                         {(Object.keys(ModeInfo) as DopplerMode[]).map(m => (
-                            <ControlButton key={m} onClick={() => setMode(m)} secondary={mode !== m}>{ModeInfo[m].title}</ControlButton>
+                            <ControlButton key={m} onClick={() => setMode(m)} secondary={mode !== m} className="text-[10px] sm:text-xs py-3 sm:py-3 min-h-[44px]">{ModeInfo[m].title}</ControlButton>
                         ))}
                     </div>
-                    <div className="mt-4 bg-white/5 p-4 rounded-xl border border-white/10 flex-grow">
-                        <p className="text-sm text-white/80 leading-relaxed">{ModeInfo[mode].desc}</p>
+                    <div className="mt-2 sm:mt-4 bg-white/5 p-3 sm:p-4 rounded-xl border border-white/10 flex-grow">
+                        <p className="text-xs sm:text-sm text-white/80 leading-relaxed">{ModeInfo[mode].desc}</p>
                     </div>
                 </div>
-                <div className="w-full lg:w-2/3 flex flex-col gap-4">
-                    <div className="relative h-72 bg-gray-900 rounded-xl overflow-hidden border border-white/10 shadow-inner">
+                <div className="w-full lg:w-2/3 flex flex-col gap-3 sm:gap-4">
+                    <div className="relative h-64 sm:h-80 bg-gray-900 rounded-xl overflow-hidden border border-white/10 shadow-inner">
                         {/* 3D Vessel Effect */}
-                        <div className="absolute w-full h-16 top-1/2 -translate-y-1/2 bg-gradient-to-b from-red-950 via-red-900 to-red-950 border-y border-red-500/20">
+                        <div className="absolute w-full h-12 sm:h-16 top-1/2 -translate-y-1/2 bg-gradient-to-b from-red-950 via-red-900 to-red-950 border-y border-red-500/20">
                             {Array.from({ length: 20 }).map((_, i) => (
-                                <div key={i} className="absolute w-2 h-2 bg-red-400 rounded-full shadow-[0_0_4px_rgba(248,113,113,0.8)] opacity-60" style={{ top: `${Math.random() * 80 + 10}%`, animation: `pw-doppler-flow 4s linear infinite`, animationDelay: `${Math.random() * 2}s`}} />
+                                <div key={i} className="absolute w-1.5 h-1.5 sm:w-2 sm:h-2 bg-red-400 rounded-full shadow-[0_0_4px_rgba(248,113,113,0.8)] opacity-60" style={{ top: `${Math.random() * 80 + 10}%`, animation: `pw-doppler-flow 4s linear infinite`, animationDelay: `${Math.random() * 2}s`}} />
                             ))}
                         </div>
                         
-                        {mode === 'CW' && <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-full bg-cyan-400/20 border-x border-cyan-400/30 animate-[cw-beam-shimmer_2s_ease-in-out_infinite]"></div>}
+                        {mode === 'CW' && <div className="absolute top-0 left-1/2 -translate-x-1/2 w-6 sm:w-8 h-full bg-cyan-400/20 border-x border-cyan-400/30 animate-[cw-beam-shimmer_2s_ease-in-out_infinite]"></div>}
                         
                         {mode === 'PW' && <>
                             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-0.5 h-full bg-yellow-400/30 dashed"></div>
-                            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-full bg-cyan-400/5">
-                                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-4 bg-cyan-400/80 rounded-full blur-sm animate-[pw-pulse-travel_2s_linear_infinite]"></div>
+                            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 sm:w-16 h-full bg-cyan-400/5">
+                                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3 h-3 sm:w-4 sm:h-4 bg-cyan-400/80 rounded-full blur-sm animate-[pw-pulse-travel_2s_linear_infinite]"></div>
                             </div>
-                            <div className="absolute w-24 h-1 left-1/2 -translate-x-1/2 bg-yellow-400 cursor-ns-resize z-20 flex items-center justify-center gap-8" style={{ top: `${gateDepth}%` }}>
-                                <div className="w-1 h-3 bg-yellow-400"></div>
-                                <div className="w-1 h-3 bg-yellow-400"></div>
+                            <div className="absolute w-16 sm:w-24 h-1 left-1/2 -translate-x-1/2 bg-yellow-400 cursor-ns-resize z-20 flex items-center justify-center gap-4 sm:gap-8" style={{ top: `${gateDepth}%` }}>
+                                <div className="w-0.5 h-2 sm:w-1 sm:h-3 bg-yellow-400"></div>
+                                <div className="w-0.5 h-2 sm:w-1 sm:h-3 bg-yellow-400"></div>
                             </div>
-                            <input type="range" min="10" max="90" value={gateDepth} onChange={e => setGateDepth(Number(e.target.value))} className="absolute w-24 h-10 left-1/2 -translate-x-1/2 cursor-ns-resize opacity-0 z-30" style={{ top: `${gateDepth - 5}%` }} />
+                            <input type="range" min="10" max="90" value={gateDepth} onChange={e => setGateDepth(Number(e.target.value))} className="absolute w-16 sm:w-24 h-10 left-1/2 -translate-x-1/2 cursor-ns-resize opacity-0 z-30" style={{ top: `${gateDepth - 5}%` }} />
                         </>}
                         
                         {mode === 'Color' && <div className="absolute top-1/4 left-1/4 w-1/2 h-1/2 border-2 border-dashed border-white/50 bg-gradient-to-b from-red-600/60 via-transparent to-blue-600/60 animate-[color-doppler-flow_1s_linear_infinite] mix-blend-screen"></div>}
@@ -251,7 +251,7 @@ const DopplerModesSection: React.FC = () => {
                     </div>
                     
                      {mode === 'PW' && (
-                         <div className="h-32 bg-black rounded-xl p-2 relative border border-white/10 overflow-hidden">
+                         <div className="h-32 sm:h-40 bg-black rounded-xl p-2 relative border border-white/10 overflow-hidden">
                              {/* Spectral Grid */}
                              <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:20px_20px]" />
                              
@@ -294,7 +294,7 @@ const DopplerModesSection: React.FC = () => {
                                     )}
                                 </AnimatePresence>
                              </svg>
-                             <div className="absolute top-2 right-2 text-[10px] text-[var(--gold)] font-mono bg-black/50 px-2 rounded border border-[var(--gold)]/20">PW SPECTRAL TRACE</div>
+                             <div className="absolute top-2 right-2 text-[8px] sm:text-[10px] text-[var(--gold)] font-mono bg-black/50 px-2 rounded border border-[var(--gold)]/20">PW SPECTRAL TRACE</div>
                          </div>
                      )}
                 </div>

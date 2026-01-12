@@ -33,14 +33,14 @@ const LiverSegmentationSection: React.FC = () => {
             title="Liver Segmentation Matrix (Couinaud)"
             description="The Couinaud classification system is the clinical standard for liver anatomy. Each of the 8 segments has its own vascular inflow, outflow, and biliary drainage. Mastery of these landmarks is essential for precise lesion localization."
         >
-            <div className="flex flex-col xl:grid xl:grid-cols-12 gap-8 items-stretch">
+            <div className="flex flex-col xl:grid xl:grid-cols-12 gap-4 sm:gap-8 items-stretch">
                 {/* Interactive Diagram Pane */}
-                <div className="xl:col-span-7 bg-[#020204] rounded-[3rem] border border-white/10 p-6 sm:p-10 relative overflow-hidden shadow-2xl group">
+                <div className="xl:col-span-7 bg-[#020204] rounded-2xl sm:rounded-[3rem] border border-white/10 p-4 sm:p-10 relative overflow-hidden shadow-2xl group">
                     <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[var(--gold)]/30 to-transparent" />
                     
-                    <div className="absolute top-6 left-8 flex items-center gap-3">
+                    <div className="absolute top-4 left-4 sm:top-6 sm:left-8 flex items-center gap-2 sm:gap-3">
                         <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]" />
-                        <span className="text-[10px] font-mono text-white/30 uppercase tracking-[0.3em]">Sector: HEPATIC_CORE_4.2</span>
+                        <span className="text-[8px] sm:text-[10px] font-mono text-white/30 uppercase tracking-[0.3em]">Sector: HEPATIC_CORE_4.2</span>
                     </div>
 
                     <div className="w-full aspect-[4/3] relative z-10 flex items-center justify-center">
@@ -260,7 +260,7 @@ const GallbladderSimulator: React.FC = () => {
                             <ControlButton onClick={() => setInflamed(true)} secondary={!inflamed} fullWidth className="h-12">Cholecystitis</ControlButton>
                         </div>
                         <label className="block text-[10px] font-black text-white/30 uppercase tracking-[0.4em] mb-4">Transducer Pressure</label>
-                        <input type="range" min="0" max="100" value={press} onChange={e => setPress(Number(e.target.value))} className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-[var(--gold)]" />
+                        <input type="range" min="0" max="100" value={press} onChange={e => setPress(Number(e.target.value))} className="w-full h-1.5 sm:h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-[var(--gold)]" />
                     </div>
                     
                     <div className={`p-6 rounded-3xl border text-sm font-medium transition-all ${press > 50 && inflamed ? 'bg-red-500/10 border-red-500/30 text-red-400' : 'bg-white/5 border-white/10 text-white/40'}`}>

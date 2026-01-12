@@ -112,11 +112,11 @@ const BioeffectMatrix: React.FC = () => {
                              </div>
 
                              <motion.div 
-                                className="text-6xl font-black font-mono tracking-tighter mb-2 relative z-10"
+                                className="text-4xl sm:text-6xl font-black font-mono tracking-tighter mb-2 relative z-10"
                                 animate={{ color: mi > 0.8 ? '#06b6d4' : '#fff' }}
-                             >
+                            >
                                 {mi.toFixed(2)}
-                             </motion.div>
+                            </motion.div>
                              <p className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em] relative z-10">Mech_Index (MI)</p>
                              
                              <div className="mt-6 text-[9px] font-mono text-cyan-400 uppercase tracking-widest relative z-10">
@@ -158,27 +158,27 @@ const BioeffectMatrix: React.FC = () => {
                     <div className="bg-[#0b0b0d] border border-white/10 rounded-[2.5rem] p-8 space-y-10 shadow-xl flex-grow">
                         <div className="space-y-4">
                             <div className="flex justify-between items-end">
-                                <label className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em]">Beam Power</label>
+                                <label className="text-[10px] sm:text-xs font-black text-white/40 uppercase tracking-widest">Beam Power</label>
                                 <span className="text-xs font-mono text-white/60">{outputPower}%</span>
                             </div>
                             <input 
                                 type="range" min="1" max="100" 
                                 value={outputPower} 
                                 onChange={e => setOutputPower(Number(e.target.value))} 
-                                className="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-[var(--gold)]" 
+                                className="w-full h-1.5 sm:h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-[var(--gold)]" 
                             />
                         </div>
 
                         <div className="space-y-4">
                             <div className="flex justify-between items-end">
-                                <label className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em]">Scan Duration</label>
+                                <label className="text-[10px] sm:text-xs font-black text-white/40 uppercase tracking-widest">Scan Duration</label>
                                 <span className="text-xs font-mono text-white/60">{scanTime} Min</span>
                             </div>
                             <input 
                                 type="range" min="1" max="60" 
                                 value={scanTime} 
                                 onChange={e => setScanTime(Number(e.target.value))} 
-                                className="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-cyan-400" 
+                                className="w-full h-1.5 sm:h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-cyan-400" 
                             />
                         </div>
 

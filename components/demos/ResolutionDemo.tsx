@@ -29,12 +29,12 @@ const AxialResolutionLab: React.FC = () => {
             title="Axial Resolution (LARRD) Limit Test"
             description="LARRD: Longitudinal, Axial, Range, Radial, Depth. Axial resolution is best with short pulses, which are created by high frequencies and heavy damping."
         >
-            <div className="flex flex-col xl:grid xl:grid-cols-12 gap-8 items-stretch">
+            <div className="flex flex-col xl:grid xl:grid-cols-12 gap-4 sm:gap-8 items-stretch">
                 {/* Visual Field */}
-                <div className="xl:col-span-7 bg-[#020204] rounded-[2.5rem] border border-white/10 p-10 relative overflow-hidden shadow-2xl flex flex-col items-center justify-center">
+                <div className="xl:col-span-7 bg-[#020204] rounded-2xl sm:rounded-[2.5rem] border border-white/10 p-4 sm:p-10 relative overflow-hidden shadow-2xl flex flex-col items-center justify-center">
                     <div className="absolute top-6 left-8 flex items-center gap-3">
                          <div className={`w-2 h-2 rounded-full ${isResolved ? 'bg-green-500 shadow-[0_0_8px_#22c55e]' : 'bg-red-500 animate-pulse'}`} />
-                         <span className="text-[10px] font-mono text-white/40 uppercase tracking-[0.3em]">Logic: {isResolved ? 'RESOLVED' : 'BLURRED'}</span>
+                         <span className="text-[8px] sm:text-[10px] font-mono text-white/40 uppercase tracking-[0.3em]">Logic: {isResolved ? 'RESOLVED' : 'BLURRED'}</span>
                     </div>
 
                     <div className="w-full flex gap-8 justify-center items-center h-40">
@@ -56,7 +56,7 @@ const AxialResolutionLab: React.FC = () => {
                         </div>
 
                         {/* B-Mode Visualization */}
-                        <div className="bg-black border border-white/10 rounded-2xl p-4 w-32 h-full flex flex-col justify-around items-center">
+                        <div className="bg-black border border-white/10 rounded-2xl p-4 w-24 sm:w-32 h-full flex flex-col justify-around items-center">
                             <motion.div 
                                 className={`w-8 h-2 rounded-full transition-all duration-500 ${isResolved ? 'bg-white shadow-[0_0_10px_white]' : 'bg-white/40 blur-[2px]'}`}
                             />
@@ -68,7 +68,7 @@ const AxialResolutionLab: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="mt-10 grid grid-cols-2 gap-6 w-full max-w-md">
+                    <div className="mt-6 sm:mt-10 grid grid-cols-2 gap-4 sm:gap-6 w-full max-w-md">
                         <div className="text-center p-4 bg-white/5 rounded-2xl border border-white/5">
                             <p className="text-[9px] font-mono text-white/30 uppercase mb-1">Spatial Pulse Length</p>
                             <p className="text-xl font-black text-white font-mono">{spl_mm.toFixed(2)} <span className="text-[10px] opacity-40">mm</span></p>
@@ -82,30 +82,30 @@ const AxialResolutionLab: React.FC = () => {
 
                 {/* Controls Sidebar */}
                 <div className="xl:col-span-5 flex flex-col gap-4">
-                    <div className="bg-[#0b0b0d] border border-white/10 rounded-[3.5rem] p-8 space-y-8 shadow-xl flex-grow">
+                    <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl sm:rounded-[3.5rem] p-4 sm:p-8 space-y-8 shadow-xl flex-grow">
                         <div className="space-y-4">
                             <div className="flex justify-between items-end">
-                                <label className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em]">Transducer Frequency</label>
+                                <label className="text-[10px] sm:text-xs font-black text-white/40 uppercase tracking-widest">Transducer Frequency</label>
                                 <span className="text-xs font-mono text-cyan-400 font-bold">{frequency} MHz</span>
                             </div>
                             <input 
                                 type="range" min="2" max="15" step="0.5" 
                                 value={frequency} 
                                 onChange={e => setFrequency(Number(e.target.value))} 
-                                className="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-cyan-400" 
+                                className="w-full h-1.5 sm:h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-cyan-400" 
                             />
                         </div>
 
                         <div className="space-y-4">
                             <div className="flex justify-between items-end">
-                                <label className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em]">Crystal Damping</label>
+                                <label className="text-[10px] sm:text-xs font-black text-white/40 uppercase tracking-widest">Crystal Damping</label>
                                 <span className="text-xs font-mono text-[var(--gold)] font-bold">{damping}%</span>
                             </div>
                             <input 
                                 type="range" min="0" max="100" 
                                 value={damping} 
                                 onChange={e => setDamping(Number(e.target.value))} 
-                                className="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-[var(--gold)]" 
+                                className="w-full h-1.5 sm:h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-[var(--gold)]" 
                             />
                         </div>
                         
@@ -190,8 +190,8 @@ const LateralResolutionLab: React.FC = () => {
                         </div>
                     </div>
 
-                    <div className="bg-[#0b0b0d] border border-white/5 rounded-3xl p-6 text-center shadow-xl">
-                        <p className="text-[10px] font-black text-white/20 uppercase tracking-widest mb-1">Focus Point Optimization</p>
+                    <div className="bg-[#0b0b0d] border border-white/5 rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-center shadow-xl">
+                        <p className="text-[8px] sm:text-[10px] font-black text-white/20 uppercase tracking-widest mb-1">Focus Point Optimization</p>
                         <p className="text-xs text-white/60 leading-relaxed italic">
                             "Place the focal marker directly at the level of the target of interest for maximum lateral detail."
                         </p>

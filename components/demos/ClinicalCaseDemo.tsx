@@ -149,18 +149,18 @@ const ClinicalCaseDemo: React.FC = () => {
             case 'selection':
                 return (
                     <DemoSection title="Case Selection Matrix" description="Identify a clinical scenario for tactical diagnostic analysis.">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto py-10">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto py-6 sm:py-10">
                             {[GALLSTONE_CASE, DVT_CASE].map(c => (
                                 <button 
                                     key={c.id} 
                                     onClick={() => handleSelectCase(c)}
-                                    className="p-8 rounded-[2rem] bg-white/[0.02] border border-white/10 hover:border-[var(--gold)]/40 hover:bg-white/[0.05] transition-all text-left group relative overflow-hidden shadow-2xl"
+                                    className="p-6 sm:p-8 rounded-2xl sm:rounded-[2rem] bg-white/[0.02] border border-white/10 hover:border-[var(--gold)]/40 hover:bg-white/[0.05] transition-all text-left group relative overflow-hidden shadow-2xl"
                                 >
-                                    <div className="absolute top-0 right-0 p-6 opacity-5"><TargetIcon className="w-16 h-16" /></div>
-                                    <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.4em] mb-4 block">Archive Entry: {c.id.toUpperCase()}</span>
-                                    <h4 className="text-xl font-black text-white group-hover:text-[var(--gold)] transition-colors mb-2">{c.title}</h4>
-                                    <p className="text-xs text-white/50 leading-relaxed font-medium line-clamp-2">{c.history}</p>
-                                    <div className="mt-6 flex items-center gap-2 text-[9px] font-black uppercase text-[var(--gold)]">
+                                    <div className="absolute top-0 right-0 p-4 sm:p-6 opacity-5"><TargetIcon className="w-12 h-12 sm:w-16 sm:h-16" /></div>
+                                    <span className="text-[8px] sm:text-[10px] font-black text-white/30 uppercase tracking-[0.4em] mb-2 sm:mb-4 block">Archive Entry: {c.id.toUpperCase()}</span>
+                                    <h4 className="text-lg sm:text-xl font-black text-white group-hover:text-[var(--gold)] transition-colors mb-2">{c.title}</h4>
+                                    <p className="text-[10px] sm:text-xs text-white/50 leading-relaxed font-medium line-clamp-2">{c.history}</p>
+                                    <div className="mt-4 sm:mt-6 flex items-center gap-2 text-[8px] sm:text-[9px] font-black uppercase text-[var(--gold)]">
                                         Initialize Protocol <ChevronRightIcon className="w-3 h-3" />
                                     </div>
                                 </button>
@@ -177,7 +177,7 @@ const ClinicalCaseDemo: React.FC = () => {
                             <div className="bg-white/[0.03] border border-white/10 rounded-3xl p-8 max-w-2xl mx-auto mb-10 text-lg text-white/80 leading-relaxed italic">
                                 "{activeCase?.history}"
                             </div>
-                            <ControlButton onClick={() => setStep('scan')} className="h-14 px-12">
+                            <ControlButton onClick={() => setStep('scan')} className="w-full sm:w-auto h-12 sm:h-14 px-8 sm:px-12 text-sm sm:text-base">
                                 Engange Transducer
                             </ControlButton>
                         </div>
@@ -189,26 +189,26 @@ const ClinicalCaseDemo: React.FC = () => {
                     <DemoSection title="Scanning Procedure" description="Select anatomical targets to reconstruct acoustic data via Imagen, then synchronize your findings.">
                         <div className="flex flex-col lg:grid lg:grid-cols-12 gap-8 items-start">
                             <div className="lg:col-span-4 space-y-6">
-                                <div className="bg-white/5 border border-white/10 rounded-3xl p-6">
+                                <div className="bg-white/5 border border-white/10 rounded-3xl p-4 sm:p-6">
                                     <h4 className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em] mb-4 flex items-center gap-2">
                                         <SparklesIcon className="w-4 h-4 text-cyan-400" /> Transducer Targets
                                     </h4>
                                     <div className="flex flex-col gap-2">
                                         {activeCase?.scanAreas.map(area => (
-                                            <ControlButton key={area.id} onClick={() => handleScanArea(area.id)} secondary={currentScanAreaId !== area.id} fullWidth className="h-12 text-[10px]">
+                                            <ControlButton key={area.id} onClick={() => handleScanArea(area.id)} secondary={currentScanAreaId !== area.id} fullWidth className="h-10 sm:h-12 text-[10px]">
                                                 {area.name.toUpperCase()}
                                             </ControlButton>
                                         ))}
                                     </div>
                                 </div>
-                                 <div className="bg-black/40 border border-white/5 rounded-3xl p-6 h-[400px] flex flex-col">
+                                 <div className="bg-black/40 border border-white/5 rounded-3xl p-4 sm:p-6 h-[300px] sm:h-[400px] flex flex-col">
                                     <h4 className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em] mb-4">Diagnostic Checklist</h4>
                                     <div className="flex-grow overflow-y-auto space-y-2 custom-scrollbar">
                                         {activeCase?.allFindings.map(finding => (
                                             <button 
                                                 key={finding} 
                                                 onClick={() => handleToggleFinding(finding)}
-                                                className={`w-full text-left p-3 rounded-xl border transition-all text-xs font-bold ${
+                                                className={`w-full text-left p-4 sm:p-3 rounded-xl border transition-all text-xs sm:text-[10px] font-bold min-h-[44px] sm:min-h-0 flex items-center ${
                                                     selectedFindings.includes(finding) 
                                                         ? 'bg-[var(--gold)]/20 border-[var(--gold)]/50 text-white shadow-lg' 
                                                         : 'bg-white/5 border-transparent text-white/40 hover:bg-white/10'
@@ -232,8 +232,8 @@ const ClinicalCaseDemo: React.FC = () => {
                                 ) : generatedImage ? (
                                     <motion.img initial={{ opacity: 0 }} animate={{ opacity: 1 }} src={generatedImage} alt="Simulated Anatomy" className="w-full h-full object-cover rounded-[2rem]" />
                                 ) : (
-                                    <div className="text-center flex flex-col items-center gap-6 p-12 opacity-20">
-                                        <TargetIcon className="w-32 h-32" />
+                                    <div className="text-center flex flex-col items-center gap-6 p-6 sm:p-12 opacity-20">
+                                        <TargetIcon className="w-20 h-20 sm:w-32 sm:h-32" />
                                         <p className="text-sm font-black uppercase tracking-[0.4em]">Standby: Select Scan Target</p>
                                     </div>
                                 )}
@@ -245,35 +245,35 @@ const ClinicalCaseDemo: React.FC = () => {
             case 'feedback':
                 return (
                      <DemoSection title="A.I. Post-Mission Debrief" description="Harvey has analyzed your diagnostic matrix. Compare results with core clinical criteria.">
-                        <div className="flex flex-col items-center py-10 gap-10">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-4xl">
-                                <div className="bg-white/5 rounded-3xl p-8 border border-white/10 text-center">
-                                    <h4 className="text-[10px] font-black text-white/30 uppercase tracking-widest mb-6">Subject Findings</h4>
+                        <div className="flex flex-col items-center py-6 sm:py-10 gap-6 sm:gap-10">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 w-full max-w-4xl">
+                                <div className="bg-white/5 rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-white/10 text-center">
+                                    <h4 className="text-[9px] sm:text-[10px] font-black text-white/30 uppercase tracking-widest mb-4 sm:mb-6">Subject Findings</h4>
                                     <div className="flex flex-wrap justify-center gap-2">
-                                        {selectedFindings.map(f => <span key={f} className="px-3 py-1 bg-white/10 rounded-lg text-[10px] font-bold text-white">{f}</span>)}
+                                        {selectedFindings.map(f => <span key={f} className="px-3 py-1 bg-white/10 rounded-lg text-[9px] sm:text-[10px] font-bold text-white">{f}</span>)}
                                     </div>
                                 </div>
-                                <div className="bg-white/5 rounded-3xl p-8 border border-white/10 text-center">
-                                    <h4 className="text-[10px] font-black text-white/30 uppercase tracking-widest mb-6">Master Diagnosis</h4>
-                                    <p className="text-4xl font-black text-green-400 tracking-tighter uppercase">{activeCase?.correctDiagnosis}</p>
+                                <div className="bg-white/5 rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-white/10 text-center">
+                                    <h4 className="text-[9px] sm:text-[10px] font-black text-white/30 uppercase tracking-widest mb-4 sm:mb-6">Master Diagnosis</h4>
+                                    <p className="text-2xl sm:text-4xl font-black text-green-400 tracking-tighter uppercase">{activeCase?.correctDiagnosis}</p>
                                 </div>
                             </div>
 
                             {isLoadingFeedback ? (
                                 <p className="text-white/40 font-mono text-xs animate-pulse">Harvey is typing...</p>
                             ) : feedback && (
-                                <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="bg-[#0a0a0a] border border-[var(--gold)]/30 p-10 rounded-[3rem] max-w-4xl w-full shadow-2xl relative">
-                                    <div className="absolute top-0 right-0 p-8 opacity-10"><BrainIcon className="w-16 h-16" /></div>
-                                    <h4 className="text-xs font-black text-[var(--gold)] uppercase tracking-[0.4em] mb-6 flex items-center gap-3">
+                                <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="bg-[#0a0a0a] border border-[var(--gold)]/30 p-6 sm:p-10 rounded-2xl sm:rounded-[3rem] max-w-4xl w-full shadow-2xl relative">
+                                    <div className="absolute top-0 right-0 p-4 sm:p-8 opacity-10"><BrainIcon className="w-12 h-12 sm:w-16 sm:h-16" /></div>
+                                    <h4 className="text-[10px] sm:text-xs font-black text-[var(--gold)] uppercase tracking-[0.4em] mb-4 sm:mb-6 flex items-center gap-3">
                                         <SparklesIcon className="w-4 h-4" /> Mentor Instruction
                                     </h4>
-                                    <p className="text-xl text-white/90 leading-relaxed italic font-light">"{feedback}"</p>
+                                    <p className="text-base sm:text-xl text-white/90 leading-relaxed italic font-light">"{feedback}"</p>
                                 </motion.div>
                             )}
 
-                            <div className="flex gap-4">
-                                <ControlButton onClick={resetSimulation} secondary className="h-12 px-8">Return to Grid</ControlButton>
-                                <ControlButton onClick={() => { setStep('intro'); setSelectedFindings([]); setFeedback(null); }} className="h-12 px-8">Retry Scenario</ControlButton>
+                            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                                <ControlButton onClick={resetSimulation} secondary className="h-12 px-8 w-full sm:w-auto">Return to Grid</ControlButton>
+                                <ControlButton onClick={() => { setStep('intro'); setSelectedFindings([]); setFeedback(null); }} className="h-12 px-8 w-full sm:w-auto">Retry Scenario</ControlButton>
                             </div>
                         </div>
                     </DemoSection>

@@ -11,8 +11,8 @@ import { useDebounce } from '../../hooks/useDebounce';
 import { useSound } from '../../contexts/SoundContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NarrationService } from '../../utils/narrationService';
+import { getPregeneratedQuizzes } from '../../data/pregenerated/quizzes';
 
-// --- Types ---
 type BaseTopic = typeof spiCoursesExpanded.courses[0]['modules'][0]['topics'][0];
 type Topic = Omit<BaseTopic, 'content'> & { content: React.ReactNode, conceptCheck?: any };
 type ModuleType = typeof spiCoursesExpanded.courses[0]['modules'][0];

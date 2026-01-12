@@ -148,26 +148,26 @@ const NatureOfSoundWaveSection: React.FC = () => {
             to { transform: translateX(-50%); } 
         }
       `}</style>
-      <div className="bg-[#050505] border border-white/5 rounded-3xl p-6 overflow-hidden relative">
-        <div className="flex justify-between items-center mb-6">
+      <div className="bg-[#050505] border border-white/5 rounded-2xl sm:rounded-3xl p-4 sm:p-6 overflow-hidden relative">
+        <div className="flex justify-between items-center mb-4 sm:mb-6">
             <div className="flex gap-2">
-                 <ControlButton onClick={() => setIsPlaying(!isPlaying)} secondary={!isPlaying} className="h-9 text-[10px] uppercase">
-                    {isPlaying ? 'Pause Signal' : 'Resume Signal'}
+                 <ControlButton onClick={() => setIsPlaying(!isPlaying)} secondary={!isPlaying} className="h-10 sm:h-12 text-[10px] sm:text-xs uppercase px-4 sm:px-5">
+                    {isPlaying ? 'Pause' : 'Resume'}
                 </ControlButton>
-                <ControlButton onClick={() => setShowDeepDive(true)} secondary className="h-9 text-[10px] uppercase border-[var(--gold)]/20 text-[var(--gold)]">
-                    Deep Dive Analytics
+                <ControlButton onClick={() => setShowDeepDive(true)} secondary className="h-10 sm:h-12 text-[10px] sm:text-xs uppercase border-[var(--gold)]/20 text-[var(--gold)] px-4 sm:px-5">
+                    Deep Dive
                 </ControlButton>
             </div>
             <div className="flex items-center gap-2">
                 <div className={`w-1.5 h-1.5 rounded-full ${isPlaying ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`} />
-                <span className="text-[9px] font-mono text-white/30 uppercase tracking-widest">Acoustic_State: {isPlaying ? 'ACTIVE' : 'IDLE'}</span>
+                <span className="hidden sm:inline text-[9px] font-mono text-white/30 uppercase tracking-widest">Acoustic_State: {isPlaying ? 'ACTIVE' : 'IDLE'}</span>
             </div>
         </div>
         
-        <div className="h-40 relative flex items-center mb-6 border border-white/10 rounded-2xl py-4 overflow-hidden bg-black/40 cursor-pointer group" onClick={() => setShowDeepDive(true)}>
+        <div className="h-48 sm:h-64 relative flex items-center mb-4 sm:mb-6 border border-white/10 rounded-2xl py-4 overflow-hidden bg-black/40 cursor-pointer group" onClick={() => setShowDeepDive(true)}>
             {/* Transducer Source */}
             <motion.div 
-                className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-24 bg-[#d4af37] rounded-r-lg z-20 shadow-[0_0_30px_rgba(212,175,55,0.4)]"
+                className="absolute left-0 top-1/2 -translate-y-1/2 w-4 h-32 sm:h-40 bg-[#d4af37] rounded-r-lg z-20 shadow-[0_0_30px_rgba(212,175,55,0.4)]"
                 animate={isPlaying ? { x: [0, 2, 0] } : {}}
                 transition={{ duration: 0.1, repeat: Infinity }}
             >
@@ -220,21 +220,21 @@ const NatureOfSoundWaveSection: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
             <div className="bg-white/5 p-4 rounded-2xl border border-white/5 text-center">
-                <p className="text-[9px] font-black text-white/30 uppercase tracking-widest mb-1">Period (T)</p>
-                <p className="text-xl font-mono text-cyan-400 font-black">0.2 μs</p>
+                <p className="text-[10px] sm:text-xs font-black text-white/30 uppercase tracking-widest mb-1">Period (T)</p>
+                <p className="text-xl sm:text-2xl font-mono text-cyan-400 font-black">0.2 μs</p>
             </div>
             <div className="bg-white/5 p-4 rounded-2xl border border-white/5 text-center">
-                <p className="text-[9px] font-black text-white/30 uppercase tracking-widest mb-1">Frequency (f)</p>
-                <p className="text-xl font-mono text-cyan-400 font-black">5.0 MHz</p>
+                <p className="text-[10px] sm:text-xs font-black text-white/30 uppercase tracking-widest mb-1">Frequency (f)</p>
+                <p className="text-xl sm:text-2xl font-mono text-cyan-400 font-black">5.0 MHz</p>
             </div>
             <div className="bg-white/5 p-4 rounded-2xl border border-white/5 text-center">
-                <p className="text-[9px] font-black text-white/30 uppercase tracking-widest mb-1">Wavelength (λ)</p>
-                <p className="text-xl font-mono text-cyan-400 font-black">0.31 mm</p>
+                <p className="text-[10px] sm:text-xs font-black text-white/30 uppercase tracking-widest mb-1">Wavelength (λ)</p>
+                <p className="text-xl sm:text-2xl font-mono text-cyan-400 font-black">0.31 mm</p>
             </div>
         </div>
         
         {/* Pressure Graph Visualization */}
-        <div className="h-28 relative overflow-hidden bg-black/60 rounded-2xl border border-white/10 group">
+        <div className="h-32 sm:h-40 relative overflow-hidden bg-black/60 rounded-2xl border border-white/10 group">
              <div className="absolute inset-0 flex" style={{ 
                  width: '200%', 
                  animation: 'pressure-wave-scroll 4s linear infinite', 
@@ -277,8 +277,8 @@ const IntensityPowerLab: React.FC = () => {
             title="Energy Flux Matrix: Intensity & Power"
             description="Intensity (W/cm²) is the concentration of power (Watts) in an area. Intensity is proportional to amplitude squared. If you double the amplitude, the intensity quadruples."
         >
-            <div className="flex flex-col xl:grid xl:grid-cols-12 gap-8 items-stretch">
-                <div className="xl:col-span-7 bg-[#020204] rounded-[2.5rem] border border-white/10 p-10 relative overflow-hidden flex items-center justify-center shadow-2xl">
+            <div className="flex flex-col xl:grid xl:grid-cols-12 gap-4 sm:gap-8 items-stretch">
+                <div className="xl:col-span-7 bg-[#020204] rounded-[1.5rem] sm:rounded-[2.5rem] border border-white/10 p-5 sm:p-10 relative overflow-hidden flex items-center justify-center shadow-2xl min-h-[300px] sm:min-h-auto">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.05)_0%,transparent_70%)]" />
                     
                     <motion.div 
@@ -298,14 +298,14 @@ const IntensityPowerLab: React.FC = () => {
                 </div>
 
                 <div className="xl:col-span-5 flex flex-col gap-4">
-                    <div className="bg-white/5 border border-white/10 rounded-3xl p-8 space-y-8">
+                    <div className="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 sm:space-y-8">
                         <div>
-                            <label className="block text-[10px] font-black text-white/30 uppercase tracking-widest mb-4">Signal Amplitude</label>
-                            <input type="range" min="10" max="100" value={amplitude} onChange={e => setAmplitude(Number(e.target.value))} className="w-full h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-[var(--gold)]" />
+                            <label className="block text-[10px] sm:text-xs font-black text-white/30 uppercase tracking-widest mb-4">Signal Amplitude</label>
+                            <input type="range" min="10" max="100" value={amplitude} onChange={e => setAmplitude(Number(e.target.value))} className="w-full h-1.5 sm:h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-[var(--gold)]" />
                         </div>
                         <div>
-                            <label className="block text-[10px] font-black text-white/30 uppercase tracking-widest mb-4">Beam Focus (Area)</label>
-                            <input type="range" min="0.5" max="2.0" step="0.1" value={beamArea} onChange={e => setBeamArea(Number(e.target.value))} className="w-full h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-cyan-400" />
+                            <label className="block text-[10px] sm:text-xs font-black text-white/30 uppercase tracking-widest mb-4">Beam Focus (Area)</label>
+                            <input type="range" min="0.5" max="2.0" step="0.1" value={beamArea} onChange={e => setBeamArea(Number(e.target.value))} className="w-full h-1.5 sm:h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-cyan-400" />
                         </div>
                     </div>
 

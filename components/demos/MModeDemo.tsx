@@ -69,9 +69,9 @@ const MModeConceptSection: React.FC = () => {
             title="The M-Mode Concept: The 'Ice Pick' View"
             description="M-Mode (Motion Mode) repeatedly fires a single scan line and displays the motion of structures along that line over time. This provides excellent temporal resolution, perfect for analyzing fast-moving objects like heart valves."
         >
-            <div className="flex flex-col lg:flex-row gap-8">
+            <div className="flex flex-col lg:flex-row gap-4 sm:gap-8">
                 {/* B-Mode + M-Mode Line */}
-                <div className="w-full lg:w-1/2 h-80 bg-gray-800 rounded-xl relative overflow-hidden">
+                <div className="w-full lg:w-1/2 h-64 sm:h-80 bg-gray-800 rounded-xl relative overflow-hidden">
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-32 border-4 border-gray-500 rounded-lg flex flex-col justify-around p-2">
                         <motion.div
                             className="w-full h-4 bg-gray-400 rounded-sm"
@@ -88,7 +88,7 @@ const MModeConceptSection: React.FC = () => {
                     <div className="absolute top-2 left-2 text-sm font-bold text-white/70 bg-black/50 px-2 py-1 rounded">B-Mode View</div>
                 </div>
                 {/* M-Mode Trace */}
-                <div className="w-full lg:w-1/2 h-80 graticule-bg rounded-xl relative overflow-hidden p-2">
+                <div className="w-full lg:w-1/2 h-64 sm:h-80 graticule-bg rounded-xl relative overflow-hidden p-2">
                     <svg width="200%" height="100%" viewBox="0 0 600 200" className="absolute top-0 left-0" style={{ animation: isPlaying ? `m-mode-trace-draw 2.4s linear infinite` : 'none' }}>
                         <path d="M0 85 C 75 45, 150 45, 225 85 S 300 125, 375 125 S 450 85, 525 85 S 600 45, 600 45" stroke="#fff" strokeWidth="2" fill="none" />
                         <path d="M0 115 C 75 155, 150 155, 225 115 S 300 75, 375 75 S 450 115, 525 115 S 600 155, 600 155" stroke="#fff" strokeWidth="2" fill="none" />
@@ -118,34 +118,55 @@ const MModeLab: React.FC = () => {
     const [calipers, setCalipers] = useState<{ p1: { x: number, y: number } | null, p2: { x: number, y: number } | null }>({ p1: null, p2: null });
     const [draggingCaliper, setDraggingCaliper] = useState<'p1' | 'p2' | null>(null);
 
-    const handleBModeMouseMove = useCallback((e: MouseEvent) => {
+    const handleBModeMove = useCallback((e: MouseEvent | TouchEvent) => {
         if (!isDraggingCursor || !bModeRef.current) return;
         const rect = bModeRef.current.getBoundingClientRect();
-        const y = e.clientY - rect.top;
+        let clientY = 0;
+        if ('touches' in e) {
+            clientY = e.touches[0].clientY;
+        } else {
+            clientY = (e as MouseEvent).clientY;
+        }
+        const y = clientY - rect.top;
         setCursorY(Math.max(0, Math.min(rect.height, y)));
     }, [isDraggingCursor]);
 
-    const handleMouseUp = useCallback(() => { setIsDraggingCursor(false); setDraggingCaliper(null); }, []);
+    const handleEnd = useCallback(() => { setIsDraggingCursor(false); setDraggingCaliper(null); }, []);
     
     useEffect(() => {
-        window.addEventListener('mousemove', handleBModeMouseMove);
-        window.addEventListener('mouseup', handleMouseUp);
+        window.addEventListener('mousemove', handleBModeMove);
+        window.addEventListener('mouseup', handleEnd);
+        window.addEventListener('touchmove', handleBModeMove, { passive: false });
+        window.addEventListener('touchend', handleEnd);
         return () => {
-            window.removeEventListener('mousemove', handleBModeMouseMove);
-            window.removeEventListener('mouseup', handleMouseUp);
+            window.removeEventListener('mousemove', handleBModeMove);
+            window.removeEventListener('mouseup', handleEnd);
+            window.removeEventListener('touchmove', handleBModeMove);
+            window.removeEventListener('touchend', handleEnd);
         };
-    }, [handleBModeMouseMove, handleMouseUp]);
+    }, [handleBModeMove, handleEnd]);
 
-    const handleMModeMouseEvent = (e: React.MouseEvent<SVGSVGElement, MouseEvent>, type: 'down' | 'move') => {
+    const handleMModeEvent = (e: React.MouseEvent<SVGSVGElement> | React.TouchEvent<SVGSVGElement> | React.MouseEvent<SVGCircleElement> | React.TouchEvent<SVGCircleElement>, type: 'down' | 'move') => {
         if (!mModeRef.current) return;
         const svg = mModeRef.current;
         const pt = svg.createSVGPoint();
-        pt.x = e.clientX; pt.y = e.clientY;
+        
+        if ('touches' in e) {
+            pt.x = e.touches[0].clientX;
+            pt.y = e.touches[0].clientY;
+        } else {
+            pt.x = (e as React.MouseEvent).clientX;
+            pt.y = (e as React.MouseEvent).clientY;
+        }
+        
         const svgP = pt.matrixTransform(svg.getScreenCTM()?.inverse());
         
         if (type === 'down' && measurementMode) {
-            if (!calipers.p1) setCalipers(c => ({ ...c, p1: { x: svgP.x, y: svgP.y } }));
-            else if (!calipers.p2) setCalipers(c => ({ ...c, p2: { x: svgP.x, y: svgP.y } }));
+            // Only add new points if we are not clicking on an existing caliper
+            if (!draggingCaliper) {
+                 if (!calipers.p1) setCalipers(c => ({ ...c, p1: { x: svgP.x, y: svgP.y } }));
+                 else if (!calipers.p2) setCalipers(c => ({ ...c, p2: { x: svgP.x, y: svgP.y } }));
+            }
         }
         if (type === 'move' && draggingCaliper) {
             setCalipers(c => ({...c, [draggingCaliper]: { x: svgP.x, y: svgP.y }}));
@@ -223,54 +244,68 @@ const MModeLab: React.FC = () => {
 
     return (
         <DemoSection title="Interactive M-Mode Lab" description="Place the M-mode cursor over different parts of the heart to see the corresponding motion trace. Use the calipers to measure time and distance.">
-            <div className="flex flex-col lg:flex-row gap-8">
+            <div className="flex flex-col lg:flex-row gap-4 sm:gap-8">
                 {/* B-Mode + M-Mode Line */}
-                <div ref={bModeRef} className="w-full lg:w-1/2 h-96 bg-gray-900 rounded-xl relative overflow-hidden" onMouseUp={handleMouseUp}>
+                <div ref={bModeRef} className="w-full lg:w-1/2 h-64 sm:h-96 bg-gray-900 rounded-xl relative overflow-hidden" onMouseUp={handleEnd} onTouchEnd={handleEnd}>
                     <img src="https://i.imgur.com/uRj2g5g.png" alt="Parasternal Long Axis view" className="w-full h-full object-cover" />
                     <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-0.5 border-x border-dashed border-black" style={{'--tw-border-opacity': '0.5', 'borderColor': 'rgba(250, 204, 21, var(--tw-border-opacity))'} as React.CSSProperties} />
                     <motion.div 
                         className="absolute left-0 right-0 h-0.5 bg-yellow-400 cursor-ns-resize"
                         style={{ top: cursorY }}
                         onMouseDown={() => setIsDraggingCursor(true)}
+                        onTouchStart={() => setIsDraggingCursor(true)}
                     />
-                    <div className="absolute top-2 left-2 text-sm font-bold text-white/70 bg-black/50 px-2 py-1 rounded">B-Mode</div>
+                    <div className="absolute top-2 left-2 text-[10px] sm:text-sm font-bold text-white/70 bg-black/50 px-2 py-1 rounded">B-Mode</div>
                 </div>
                 {/* M-Mode Trace */}
-                <div className="w-full lg:w-1/2 h-96 graticule-bg rounded-xl relative overflow-hidden p-2">
+                <div className="w-full lg:w-1/2 h-64 sm:h-96 graticule-bg rounded-xl relative overflow-hidden p-2">
                     <svg ref={mModeRef} width="200%" height="100%" viewBox="0 0 600 200" className="absolute top-0 left-0" 
                         style={{ animation: isPlaying ? `m-mode-trace-draw 2.4s linear infinite` : 'none' }}
-                        onMouseDown={e => handleMModeMouseEvent(e, 'down')}
-                        onMouseMove={e => handleMModeMouseEvent(e, 'move')}
-                        onMouseUp={handleMouseUp}
+                        onMouseDown={e => handleMModeEvent(e, 'down')}
+                        onMouseMove={e => handleMModeEvent(e, 'move')}
+                        onMouseUp={handleEnd}
+                        onTouchStart={e => handleMModeEvent(e, 'down')}
+                        onTouchMove={e => handleMModeEvent(e, 'move')}
+                        onTouchEnd={handleEnd}
                     >
                         <AnimatePresence>
                             <motion.g key={activeTrace} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                                 <MModeTrace trace={activeTrace} isPlaying={isPlaying} />
                             </motion.g>
                         </AnimatePresence>
-                        {calipers.p1 && <circle cx={calipers.p1.x} cy={calipers.p1.y} r="3" fill="cyan" className="cursor-move" onMouseDown={() => setDraggingCaliper('p1')} />}
-                        {calipers.p2 && <circle cx={calipers.p2.x} cy={calipers.p2.y} r="3" fill="cyan" className="cursor-move" onMouseDown={() => setDraggingCaliper('p2')} />}
+                        {calipers.p1 && (
+                            <>
+                                <circle cx={calipers.p1.x} cy={calipers.p1.y} r="20" fill="transparent" className="cursor-move" onMouseDown={() => setDraggingCaliper('p1')} onTouchStart={() => setDraggingCaliper('p1')} />
+                                <circle cx={calipers.p1.x} cy={calipers.p1.y} r="8" fill="cyan" fillOpacity="0.6" stroke="cyan" strokeWidth="2" className="pointer-events-none" />
+                            </>
+                        )}
+                        {calipers.p2 && (
+                            <>
+                                <circle cx={calipers.p2.x} cy={calipers.p2.y} r="20" fill="transparent" className="cursor-move" onMouseDown={() => setDraggingCaliper('p2')} onTouchStart={() => setDraggingCaliper('p2')} />
+                                <circle cx={calipers.p2.x} cy={calipers.p2.y} r="8" fill="cyan" fillOpacity="0.6" stroke="cyan" strokeWidth="2" className="pointer-events-none" />
+                            </>
+                        )}
                         {calipers.p1 && calipers.p2 && <line x1={calipers.p1.x} y1={calipers.p1.y} x2={calipers.p2.x} y2={calipers.p2.y} stroke="cyan" strokeWidth="1" strokeDasharray="2" />}
                     </svg>
-                    <div className="absolute bottom-1 right-2 text-xs text-white/50">Time →</div>
-                    <div className="absolute top-2 left-2 text-sm font-bold text-white/70 bg-black/50 px-2 py-1 rounded">M-Mode View</div>
+                    <div className="absolute bottom-1 right-2 text-[10px] sm:text-xs text-white/50">Time →</div>
+                    <div className="absolute top-2 left-2 text-[10px] sm:text-sm font-bold text-white/70 bg-black/50 px-2 py-1 rounded">M-Mode View</div>
                     {measurement && (
-                        <div className="absolute bottom-2 left-2 text-xs font-mono bg-black/50 p-1 rounded text-cyan-300">
+                        <div className="absolute bottom-2 left-2 text-[10px] sm:text-xs font-mono bg-black/50 p-1 rounded text-cyan-300">
                             <p>ΔY: {measurement.mm.toFixed(1)} mm</p>
                             <p>ΔX: {measurement.ms.toFixed(0)} ms</p>
                         </div>
                     )}
                 </div>
             </div>
-            <div className="mt-4 flex flex-wrap justify-center items-center gap-4">
-                 <ControlButton onClick={() => setIsPlaying(!isPlaying)} secondary>
-                    {isPlaying ? 'Pause Heart Cycle' : 'Play Heart Cycle'}
+            <div className="mt-4 flex flex-wrap justify-center items-center gap-2 sm:gap-4">
+                 <ControlButton onClick={() => setIsPlaying(!isPlaying)} secondary className="text-xs sm:text-sm px-4 py-3 min-w-[80px]">
+                    {isPlaying ? 'Pause' : 'Play'}
                 </ControlButton>
-                <ControlButton onClick={() => setMeasurementMode(!measurementMode)} secondary={!measurementMode}>
-                    {measurementMode ? 'Calipers Active' : 'Activate Calipers'}
+                <ControlButton onClick={() => setMeasurementMode(!measurementMode)} secondary={!measurementMode} className="text-xs sm:text-sm px-4 py-3 min-w-[100px]">
+                    {measurementMode ? 'Calipers On' : 'Calipers Off'}
                 </ControlButton>
-                <ControlButton onClick={() => setCalipers({ p1: null, p2: null })} secondary>
-                    Clear Calipers
+                <ControlButton onClick={() => setCalipers({ p1: null, p2: null })} secondary className="text-xs sm:text-sm px-4 py-3 min-w-[80px]">
+                    Clear
                 </ControlButton>
             </div>
         </DemoSection>

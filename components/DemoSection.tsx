@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { NarrationService } from '../../utils/narrationService';
-import { getCachedAudio } from '../../utils/db';
+import { NarrationService } from '../utils/narrationService';
+import { getCachedAudio } from '../utils/db';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const SpeakerIcon: React.FC<React.SVGProps<SVGSVGElement> & { isNarrating: boolean }> = ({ isNarrating, ...props }) => (

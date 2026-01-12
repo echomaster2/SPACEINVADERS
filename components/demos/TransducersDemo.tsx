@@ -26,12 +26,12 @@ const PiezoelectricResonanceLab: React.FC = () => {
             title="Piezoelectric Resonance Lab"
             description="Behold the core of ultrasound: The Piezoelectric Effect. Applying an electric field causes the PZT crystal to mechanically deform, converting electrical energy into a high-frequency acoustic pulse."
         >
-            <div className="flex flex-col xl:grid xl:grid-cols-12 gap-8 items-stretch">
+            <div className="flex flex-col xl:grid xl:grid-cols-12 gap-4 sm:gap-8 items-stretch">
                 {/* Visual Monitor */}
-                <div className="xl:col-span-7 bg-[#020204] rounded-[3rem] border border-white/10 p-6 sm:p-10 relative overflow-hidden shadow-2xl flex flex-col items-center justify-center">
+                <div className="xl:col-span-7 bg-[#020204] rounded-2xl sm:rounded-[3rem] border border-white/10 p-4 sm:p-10 relative overflow-hidden shadow-2xl flex flex-col items-center justify-center">
                     <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--gold)]/30 to-transparent" />
                     
-                    <div className="flex justify-around items-center w-full max-w-xl h-48 relative">
+                    <div className="flex justify-around items-center w-full max-w-xl h-32 sm:h-48 relative">
                         {/* Transducer Shell Half */}
                         <div className="w-16 h-40 bg-gray-700/30 border border-white/10 rounded-l-3xl shadow-inner flex items-center justify-center">
                             <div className="w-1 h-32 bg-white/5 rounded-full" />
@@ -105,7 +105,7 @@ const PiezoelectricResonanceLab: React.FC = () => {
                             <ControlButton 
                                 onClick={triggerPulse} 
                                 disabled={isPulsing}
-                                className="h-16 px-10 font-black tracking-[0.4em] bg-white text-black shadow-2xl hover:scale-[1.02] active:scale-95"
+                                className="h-14 sm:h-16 px-6 sm:px-10 font-black tracking-[0.4em] bg-white text-black shadow-2xl hover:scale-[1.02] active:scale-95 w-full sm:w-auto text-xs sm:text-base"
                             >
                                 {isPulsing ? 'SYSTEM_BUSY' : 'ENGAGE_PULSE'}
                             </ControlButton>
@@ -150,12 +150,12 @@ const NZLSection: React.FC = () => {
             title="Near Zone Length (NZL) Dynamics"
             description="The Near Zone (Fresnel Zone) is where the beam converges to its narrowest point. Use the matrix to calculate the impact of element size and frequency on focal depth."
         >
-            <div className="flex flex-col lg:grid lg:grid-cols-12 gap-8 items-stretch">
+            <div className="flex flex-col lg:grid lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
                 {/* Visual Pane */}
-                <div className="lg:col-span-8 bg-[#0a0a0c] border border-white/10 rounded-[3rem] p-10 relative overflow-hidden flex flex-col shadow-inner">
+                <div className="lg:col-span-8 bg-[#0a0a0c] border border-white/10 rounded-[1.5rem] sm:rounded-[3rem] p-5 sm:p-10 relative overflow-hidden flex flex-col shadow-inner">
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-gray-900 via-black to-black opacity-40" />
                     
-                    <div className="flex-grow relative z-10 flex items-center justify-center h-48">
+                    <div className="flex-grow relative z-10 flex items-center justify-center h-48 sm:h-64">
                          <svg viewBox="0 0 400 100" className="w-full h-full overflow-visible">
                             <defs>
                                 <linearGradient id="nzlGrad" x1="0" y1="0" x2="1" y2="0">
@@ -176,7 +176,7 @@ const NZLSection: React.FC = () => {
                                 animate={{ x1: nzl_mm * 2, x2: nzl_mm * 2 }}
                             />
                             <motion.text 
-                                x={nzl_mm * 2} y="115" fill="#facc15" fontSize="10" textAnchor="middle" fontWeight="black"
+                                x={nzl_mm * 2} y="115" fill="#facc15" fontSize="12" textAnchor="middle" fontWeight="black"
                                 animate={{ x: nzl_mm * 2 }}
                             >
                                 FOCUS ({nzl_mm.toFixed(1)}mm)
@@ -184,21 +184,21 @@ const NZLSection: React.FC = () => {
                          </svg>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-6 mt-16">
-                        <div className="bg-black/60 border border-white/5 rounded-2xl p-6 text-center">
-                            <p className="text-[10px] font-black text-white/20 uppercase tracking-widest mb-1">Element Aperture</p>
-                            <p className="text-2xl font-black text-white font-mono">{diameter} <span className="text-xs opacity-30">mm</span></p>
+                    <div className="grid grid-cols-2 gap-4 sm:gap-6 mt-8 sm:mt-16">
+                        <div className="bg-black/60 border border-white/5 rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center">
+                            <p className="text-[10px] sm:text-xs font-black text-white/20 uppercase tracking-widest mb-1">Element Aperture</p>
+                            <p className="text-xl sm:text-2xl font-black text-white font-mono">{diameter} <span className="text-xs opacity-30">mm</span></p>
                         </div>
-                        <div className="bg-black/60 border border-white/5 rounded-2xl p-6 text-center">
-                            <p className="text-[10px] font-black text-white/20 uppercase tracking-widest mb-1">Calculated NZL</p>
-                            <p className="text-2xl font-black text-cyan-400 font-mono">{nzl_mm.toFixed(1)} <span className="text-xs opacity-30">mm</span></p>
+                        <div className="bg-black/60 border border-white/5 rounded-xl sm:rounded-2xl p-4 sm:p-6 text-center">
+                            <p className="text-[10px] sm:text-xs font-black text-white/20 uppercase tracking-widest mb-1">Calculated NZL</p>
+                            <p className="text-xl sm:text-2xl font-black text-cyan-400 font-mono">{nzl_mm.toFixed(1)} <span className="text-xs opacity-30">mm</span></p>
                         </div>
                     </div>
                 </div>
 
                 {/* Controls Sidebar */}
                 <div className="lg:col-span-4 flex flex-col gap-4">
-                    <div className="bg-[#0b0b0d] border border-white/10 rounded-3xl p-8 space-y-8 shadow-xl">
+                    <div className="bg-[#0b0b0d] border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-6 sm:space-y-8 shadow-xl">
                         <div className="space-y-4">
                             <div className="flex justify-between items-end">
                                 <label className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em]">Crystal Diameter</label>
@@ -214,14 +214,14 @@ const NZLSection: React.FC = () => {
 
                         <div className="space-y-4">
                             <div className="flex justify-between items-end">
-                                <label className="text-[10px] font-black text-white/30 uppercase tracking-[0.3em]">Operating Frequency</label>
+                                <label className="text-[10px] sm:text-xs font-black text-white/30 uppercase tracking-[0.3em]">Operating Frequency</label>
                                 <span className="text-xs font-mono text-white/60">{frequency}MHz</span>
                             </div>
                             <input 
                                 type="range" min="2" max="15" step="0.5" 
                                 value={frequency} 
                                 onChange={e => setFrequency(Number(e.target.value))} 
-                                className="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-[var(--gold)]" 
+                                className="w-full h-1.5 sm:h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-[var(--gold)]" 
                             />
                         </div>
                     </div>

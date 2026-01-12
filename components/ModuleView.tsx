@@ -286,50 +286,50 @@ const ModuleView: React.FC<ModuleViewProps> = ({ moduleId, onClose, onNavigate }
             transition={{ duration: 0.6, ease: "circOut" }}
             className="sticky top-0 z-40 w-full bg-[#050505]/90 backdrop-blur-3xl border-b border-white/[0.08] shadow-[0_25px_60px_rgba(0,0,0,0.8)]"
         >
-            <div className="max-w-[1700px] mx-auto px-6 sm:px-10 lg:px-16 h-20 sm:h-24 flex items-center justify-between">
-                <div className="flex items-center gap-5 sm:gap-10 min-w-0">
+            <div className="max-w-[1700px] mx-auto px-4 sm:px-8 lg:px-16 h-16 sm:h-24 flex items-center justify-between">
+                <div className="flex items-center gap-3 sm:gap-10 min-w-0">
                     <button
                         onClick={onClose}
-                        className="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] flex items-center justify-center border border-white/10 hover:border-[var(--gold)]/50 transition-all group shrink-0 shadow-2xl active:scale-90"
+                        className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] flex items-center justify-center border border-white/10 hover:border-[var(--gold)]/50 transition-all group shrink-0 shadow-2xl active:scale-90"
                         title="Back to Command"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={4} stroke="currentColor" className="w-6 h-6 text-white/30 group-hover:text-[var(--gold)] transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={4} stroke="currentColor" className="w-5 h-5 sm:w-6 sm:h-6 text-white/30 group-hover:text-[var(--gold)] transition-colors">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
                         </svg>
                     </button>
-                    <div className="h-10 sm:h-12 w-px bg-white/10 hidden sm:block"></div>
+                    <div className="h-8 sm:h-12 w-px bg-white/10 hidden sm:block"></div>
                     <div className="min-w-0 flex flex-col justify-center">
-                        <div className="flex items-center gap-3 text-[9px] sm:text-[11px] font-mono uppercase tracking-[0.4em] text-white/20 mb-1.5 font-black">
+                        <div className="flex items-center gap-2 sm:gap-3 text-[8px] sm:text-[11px] font-mono uppercase tracking-[0.2em] sm:tracking-[0.4em] text-white/20 mb-1 sm:mb-1.5 font-black">
                             <span onClick={onClose} className="hover:text-[var(--gold)] cursor-pointer transition-colors">ARCHIVES</span>
                             <span className="text-white/10">//</span>
-                            <span className="text-white/60 tracking-[0.2em]">{category}</span>
+                            <span className="text-white/60 tracking-[0.2em] truncate">{category}</span>
                         </div>
-                        <h1 className="text-base sm:text-2xl lg:text-3xl font-black text-white leading-none truncate tracking-tighter uppercase crt-phosphor">
+                        <h1 className="text-sm sm:text-2xl lg:text-3xl font-black text-white leading-none truncate tracking-tighter uppercase crt-phosphor">
                             {moduleInfo.title}
                         </h1>
                     </div>
                 </div>
                 
-                <div className="flex items-center gap-4 sm:gap-8 shrink-0 ml-4">
+                <div className="flex items-center gap-3 sm:gap-8 shrink-0 ml-3 sm:ml-4">
                      <div className="hidden lg:flex items-center gap-4 bg-white/5 px-6 py-3 rounded-2xl border border-white/5 shadow-inner">
                         <div className={`w-2.5 h-2.5 rounded-full shadow-[0_0_12px] animate-pulse ${dbStatus === 'online' ? 'bg-green-500 shadow-green-500/50' : dbStatus === 'syncing' ? 'bg-yellow-500 shadow-yellow-500/50' : 'bg-red-500 shadow-red-500/50'}`} />
                         <span className="text-[10px] font-black text-white/40 uppercase tracking-[0.3em] font-mono">
                             SYNC_{dbStatus.toUpperCase()}
                         </span>
                      </div>
-                     <div className={`px-6 py-3 rounded-2xl border shadow-2xl transition-all duration-700 ${moduleInfo.status === 'Premium' ? 'text-[var(--gold)] border-[var(--gold)]/40 bg-[var(--gold)]/10 shadow-[0_0_20px_var(--gold-dim)]' : 'text-cyan-400 border-cyan-400/40 bg-cyan-400/10'}`}>
-                        <span className="text-[11px] font-black uppercase tracking-[0.4em] leading-none">{moduleInfo.status}</span>
+                     <div className={`px-4 py-2 sm:px-6 sm:py-3 rounded-xl sm:rounded-2xl border shadow-2xl transition-all duration-700 ${moduleInfo.status === 'Premium' ? 'text-[var(--gold)] border-[var(--gold)]/40 bg-[var(--gold)]/10 shadow-[0_0_20px_var(--gold-dim)]' : 'text-cyan-400 border-cyan-400/40 bg-cyan-400/10'}`}>
+                        <span className="text-[9px] sm:text-[11px] font-black uppercase tracking-[0.3em] sm:tracking-[0.4em] leading-none">{moduleInfo.status}</span>
                     </div>
                 </div>
             </div>
         </motion.div>
 
-        <main className="flex-grow p-4 sm:p-10 lg:p-20 max-w-[1700px] mx-auto w-full">
+        <main className="flex-grow p-3 sm:p-8 lg:p-16 max-w-[1700px] mx-auto w-full">
             <motion.div 
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
-                className="bg-[#0a0a0c] border border-white/5 rounded-[4rem] sm:rounded-[5rem] p-8 sm:p-12 lg:p-20 shadow-[0_60px_120px_-30px_rgba(0,0,0,1)] relative overflow-hidden min-h-[calc(100vh-180px)] flex flex-col ring-1 ring-white/5"
+                className="bg-[#0a0a0c] border border-white/5 rounded-[2rem] sm:rounded-[5rem] p-5 sm:p-12 lg:p-20 shadow-[0_60px_120px_-30px_rgba(0,0,0,1)] relative overflow-hidden min-h-[calc(100vh-140px)] sm:min-h-[calc(100vh-180px)] flex flex-col ring-1 ring-white/5"
             >
                  <div className="absolute top-0 right-0 w-[50%] h-[40%] bg-gradient-to-br from-[var(--gold)]/5 to-transparent blur-[180px] pointer-events-none" />
                  <div className="absolute bottom-0 left-0 w-[40%] h-[40%] bg-gradient-to-tr from-cyan-500/5 to-transparent blur-[150px] pointer-events-none" />

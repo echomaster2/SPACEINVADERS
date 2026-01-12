@@ -93,9 +93,9 @@ const RangeEquationSection: React.FC = () => {
       title="The Range Equation"
       description="The time between transmitting a pulse and receiving its echo determines depth. The machine calculates this using the formula: Depth = (Speed of Sound × Time) / 2. The division by 2 accounts for the round-trip travel of the sound."
     >
-      <div className="flex flex-col md:flex-row gap-8">
-        <div className="w-full md:w-2/3 flex gap-4">
-            <div className="relative h-64 w-full bg-gray-800/50 rounded-xl overflow-hidden p-4">
+      <div className="flex flex-col md:flex-row gap-6 sm:gap-8">
+        <div className="w-full md:w-2/3 flex gap-3 sm:gap-4">
+            <div className="relative h-48 sm:h-64 flex-1 bg-gray-800/50 rounded-xl overflow-hidden p-3 sm:p-4">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-4 bg-yellow-400 rounded-b-md z-30"></div>
 
                 {[0, 25, 50, 75, 100].map(p => (
@@ -114,7 +114,7 @@ const RangeEquationSection: React.FC = () => {
                     style={{ top: `${targetDepthPercent}%`, transform: 'translate(-50%, -50%)' }}
                 />
             </div>
-             <div className="relative w-12 h-64 bg-gray-800/50 rounded-xl overflow-hidden border border-white/5">
+             <div className="relative w-12 h-48 sm:h-64 bg-gray-800/50 rounded-xl overflow-hidden border border-white/5">
                 <div className="absolute top-2 left-1/2 -translate-x-1/2 text-[10px] text-white/40 uppercase font-bold tracking-widest transform -rotate-90 origin-center translate-y-8 whitespace-nowrap">Time Delta</div>
                 <motion.div 
                     className="w-full bg-gradient-to-t from-[var(--gold)] to-[var(--gold-light)]" 
@@ -125,7 +125,7 @@ const RangeEquationSection: React.FC = () => {
             </div>
         </div>
         <div className="w-full md:w-1/3 flex flex-col justify-between">
-            <div className="bg-white/5 p-4 rounded-xl border border-white/10">
+            <div className="bg-white/5 p-3 sm:p-4 rounded-xl border border-white/10">
                 <label htmlFor="depth-slider" className="block text-xs font-bold text-white/50 uppercase tracking-widest mb-3">Adjust Target Depth</label>
                 <input
                     id="depth-slider"
@@ -137,12 +137,12 @@ const RangeEquationSection: React.FC = () => {
                     disabled={isAnimating}
                     className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-yellow-400"
                 />
-                <div className="text-center mt-3 text-2xl font-black text-white tracking-tighter">
+                <div className="text-center mt-3 text-xl sm:text-2xl font-black text-white tracking-tighter">
                     {((targetDepthPercent/100) * maxDepthCm).toFixed(1)} <span className="text-sm font-normal text-white/40 ml-1">cm</span>
                 </div>
             </div>
 
-            <ControlButton onClick={handleSendPulse} disabled={isAnimating} fullWidth className="h-14">
+            <ControlButton onClick={handleSendPulse} disabled={isAnimating} fullWidth className="h-12 sm:h-14">
                 {isAnimating ? 'SYS: PULSING...' : 'INITIALIZE PULSE'}
             </ControlButton>
 
@@ -164,7 +164,7 @@ const RangeEquationSection: React.FC = () => {
                     </div>
                     <div className="pt-2 flex justify-between items-end">
                         <span className="text-white/40 uppercase tracking-widest">Result</span>
-                        <span className="text-2xl font-black text-white tracking-tighter">{calculatedDepth.toFixed(2)} cm</span>
+                        <span className="text-xl sm:text-2xl font-black text-white tracking-tighter">{calculatedDepth.toFixed(2)} cm</span>
                     </div>
                 </motion.div>
             )}
@@ -201,10 +201,10 @@ const PrfVsDepthSection: React.FC = () => {
             title="PRF, Depth, & Frame Rate"
             description="The Pulse Repetition Frequency (PRF) creates a critical trade-off. A high PRF allows for a high frame rate for smooth real-time imaging, but it limits the maximum imaging depth. A low PRF is required to see deeper, but this reduces the frame rate."
         >
-            <div className="flex flex-col md:flex-row gap-8">
+            <div className="flex flex-col md:flex-row gap-6 sm:gap-8">
                 <div className="w-full md:w-2/3">
                     {/* Main Visualization */}
-                    <div className="relative h-64 bg-gray-800/50 rounded-xl overflow-hidden p-4 border border-white/5 shadow-inner">
+                    <div className="relative h-48 sm:h-64 bg-gray-800/50 rounded-xl overflow-hidden p-3 sm:p-4 border border-white/5 shadow-inner">
                         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-4 bg-yellow-400 rounded-b-md z-10 shadow-lg"></div>
                         <div 
                             className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-cyan-500/20 to-transparent transition-all duration-300 border-t border-cyan-400/30"
@@ -220,14 +220,12 @@ const PrfVsDepthSection: React.FC = () => {
                             className="absolute left-1/2 -translate-x-1/2"
                             style={{ top: 5 }}
                             initial={{ y: 0 }}
-                            // FIX: Cast object with CSS custom properties to 'any' to resolve TypeScript error.
                             animate={{
                                 y: [0, depthInPixels - 20, 0],
                                 '--orb-color': [pulseColor, pulseColor, echoColor, echoColor],
                                 '--glow-color': [pulseGlow, pulseGlow, echoGlow, echoGlow],
                                 opacity: [1, 1, 1, 0]
                             } as any}
-                            // FIX: Cast object with CSS custom properties to 'any' to resolve TypeScript error.
                             transition={{
                                 duration: animationDuration,
                                 repeat: Infinity,
@@ -262,17 +260,17 @@ const PrfVsDepthSection: React.FC = () => {
                             onChange={(e) => setPrf(Number(e.target.value))}
                             className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-yellow-400"
                         />
-                        <div className="text-center mt-3 text-2xl font-black text-[var(--gold)] tracking-tighter">{prf.toFixed(1)} <span className="text-sm font-normal opacity-50">kHz</span></div>
+                        <div className="text-center mt-3 text-xl sm:text-2xl font-black text-[var(--gold)] tracking-tighter">{prf.toFixed(1)} <span className="text-sm font-normal opacity-50">kHz</span></div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
                         <div className="bg-white/5 p-4 rounded-xl border border-white/10 text-center">
                             <p className="text-[10px] font-bold text-white/30 uppercase mb-1">Max Depth</p>
-                            <p className="text-xl font-black text-white tracking-tight">{maxDepthCm.toFixed(1)}cm</p>
+                            <p className="text-lg sm:text-xl font-black text-white tracking-tight">{maxDepthCm.toFixed(1)}cm</p>
                         </div>
                         <div className="bg-white/5 p-4 rounded-xl border border-white/10 text-center">
                             <p className="text-[10px] font-bold text-white/30 uppercase mb-1">Frame Rate</p>
-                            <p className="text-xl font-black text-white tracking-tight">{frameRate.toFixed(0)} Hz</p>
+                            <p className="text-lg sm:text-xl font-black text-white tracking-tight">{frameRate.toFixed(0)} Hz</p>
                         </div>
                     </div>
                     
@@ -329,17 +327,17 @@ const AxialResolutionSection: React.FC = () => {
       title="Interactive Axial Resolution Lab"
       description="Axial resolution is the ability to distinguish two structures along the beam path. It is determined by Spatial Pulse Length (SPL). A shorter pulse (fewer cycles) hits targets separately, creating two distinct peaks on the A-Mode display."
     >
-        <div className="flex flex-col md:flex-row gap-8">
-            <div className="w-full md:w-2/3 grid grid-rows-2 gap-4">
-                <div className="h-32 bg-[#050505] rounded-xl relative overflow-hidden flex items-center justify-center border border-white/5">
+        <div className="flex flex-col md:flex-row gap-6 sm:gap-8">
+            <div className="w-full md:w-2/3 grid grid-rows-2 gap-3 sm:gap-4">
+                <div className="h-48 sm:h-64 bg-[#050505] rounded-xl relative overflow-hidden flex items-center justify-center border border-white/5">
                     <motion.div animate={animationControls} className="absolute top-1/2 -translate-y-1/2 z-20" style={{ width: pulseWidthPx }}>
                         <GlowingOrb />
                     </motion.div>
                     <div className="absolute top-1/2 -translate-y-1/2 w-1.5 h-10 bg-cyan-400 rounded-full shadow-[0_0_10px_#22d3ee]" style={{ left: '45%' }}/>
                     <div className="absolute top-1/2 -translate-y-1/2 w-1.5 h-10 bg-cyan-400 rounded-full shadow-[0_0_10px_#22d3ee]" style={{ left: '60%' }}/>
-                    <div className="absolute top-2 left-2 text-[8px] font-mono text-white/30 uppercase tracking-widest">Cross-Section Projection</div>
+                    <div className="absolute top-2 left-2 text-[8px] sm:text-[10px] font-mono text-white/30 uppercase tracking-widest">Cross-Section Projection</div>
                 </div>
-                 <div className="h-32 bg-black rounded-xl p-4 relative flex items-center justify-center border border-white/10 overflow-hidden">
+                 <div className="h-32 bg-black rounded-xl p-3 sm:p-4 relative flex items-center justify-center border border-white/10 overflow-hidden">
                     <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:10px_10px]" />
                     <svg viewBox="0 0 140 100" className="w-48 h-24 relative z-10">
                         <motion.path d="M 0 80 L 40 80 L 50 30 L 60 80 L 80 80 L 90 30 L 100 80 L 140 80" stroke="#fef08a" strokeWidth="2.5" fill="none"
@@ -349,16 +347,16 @@ const AxialResolutionSection: React.FC = () => {
                             animate={aModeControls}
                             style={{ strokeDasharray: 200, strokeDashoffset: 200, opacity: areTargetsResolved ? 0 : 1, transition: 'opacity 0.3s' }}/>
                     </svg>
-                     <p className="absolute top-2 left-2 text-[8px] font-mono text-white/30 uppercase tracking-widest">A-Mode Spectral Trace</p>
+                     <p className="absolute top-2 left-2 text-[8px] sm:text-[10px] font-mono text-white/30 uppercase tracking-widest">A-Mode Spectral Trace</p>
                 </div>
             </div>
              <div className="w-full md:w-1/3 flex flex-col justify-center gap-4">
-                <div className="bg-white/5 p-4 rounded-xl border border-white/10">
-                    <label htmlFor="cycles-slider" className="block text-[10px] font-black text-white/40 uppercase tracking-widest mb-3">Pulse Complexity (Cycles)</label>
+                <div className="bg-white/5 p-3 sm:p-4 rounded-xl border border-white/10">
+                    <label htmlFor="cycles-slider" className="block text-[10px] sm:text-xs font-black text-white/40 uppercase tracking-widest mb-3">Pulse Complexity (Cycles)</label>
                     <input
                     id="cycles-slider" type="range" min={2} max={8} step="1" value={cycles}
                     onChange={(e) => setCycles(Number(e.target.value))}
-                    className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-yellow-400"
+                    className="w-full h-1.5 sm:h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-cyan-400"
                     />
                     <div className="text-center mt-2 text-2xl font-black text-white tracking-tighter">{cycles}</div>
                 </div>
@@ -429,19 +427,20 @@ const AcousticAttenuationSection: React.FC = () => {
       description="As the pulse travels and returns, its intensity weakens. This real-time graph shows how different tissues cause more or less attenuation."
     >
       <div className="flex flex-col md:flex-row gap-8">
-        <div className="w-full md:w-2/3 flex gap-4">
-          <div className="relative h-72 w-full bg-[#050505] rounded-xl overflow-hidden p-4 border border-white/5 shadow-inner">
+        <div className="w-full md:w-2/3 flex flex-col sm:flex-row gap-4">
+          <div className="relative h-64 sm:h-72 w-full bg-[#050505] rounded-xl overflow-hidden p-4 border border-white/5 shadow-inner">
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-4 bg-yellow-400 rounded-b-md z-10 shadow-lg"></div>
             <div className="absolute left-1/2 -translate-x-1/2 w-8 h-8 bg-cyan-500/20 border-2 border-dashed border-cyan-400 rounded-full" style={{ top: '250px' }}></div>
             <motion.div animate={animationControls} className="absolute left-1/2 -translate-x-1/2 top-5 z-20"><GlowingOrb /></motion.div>
           </div>
-          <div className="relative h-72 w-32 bg-black rounded-xl p-3 border border-white/10 overflow-hidden">
+          <div className="relative h-24 sm:h-72 w-full sm:w-32 bg-black rounded-xl p-3 border border-white/10 overflow-hidden flex sm:block">
             <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:15px_15px]" />
             <svg viewBox="0 0 50 100" className="w-full h-full relative z-10">
               <motion.path d={pathD} stroke={tissue.color} strokeWidth="3" fill="none" animate={pathControls} style={{strokeDasharray: '100 100', strokeDashoffset: 100}} />
             </svg>
-            <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[8px] font-bold text-white/30 uppercase tracking-widest">Depth</span>
-            <span className="absolute top-1/2 left-0.5 text-[8px] font-bold text-white/30 uppercase tracking-widest transform -rotate-90 -translate-y-1/2">Intensity</span>
+            <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[8px] font-bold text-white/30 uppercase tracking-widest hidden sm:block">Depth</span>
+            <span className="absolute top-1/2 left-0.5 text-[8px] font-bold text-white/30 uppercase tracking-widest transform -rotate-90 -translate-y-1/2 hidden sm:block">Intensity</span>
+            <span className="absolute top-2 left-2 text-[8px] font-bold text-white/30 uppercase tracking-widest sm:hidden">Intensity vs Depth</span>
           </div>
         </div>
         <div className="w-full md:w-1/3 flex flex-col justify-center gap-6">

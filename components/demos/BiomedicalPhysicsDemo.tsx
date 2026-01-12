@@ -32,8 +32,8 @@ const ImpedanceMismatchSection: React.FC = () => {
             title="Acoustic Impedance Mismatch"
             description="The amount of reflection at a tissue boundary is determined by the difference in acoustic impedance (Z). A large mismatch causes a strong reflection, while a small mismatch allows most of the sound to pass through."
         >
-            <div className="flex flex-col md:flex-row gap-6">
-                <div className="w-full md:w-2/3 h-64 bg-gray-900 rounded-xl relative overflow-hidden">
+            <div className="flex flex-col xl:flex-row gap-4 sm:gap-6">
+                <div className="w-full xl:w-2/3 h-48 sm:h-64 bg-gray-900 rounded-xl relative overflow-hidden">
                     <div className="absolute w-1/2 h-full top-0 left-0 p-4" style={{ backgroundColor: `rgba(255, 255, 255, ${TISSUES[tissue1].impedance / 8})` }}>
                         <p className="font-bold text-black">{tissue1}</p>
                         <p className="text-xs text-black/70">Z = {TISSUES[tissue1].impedance.toFixed(2)}</p>
@@ -50,7 +50,7 @@ const ImpedanceMismatchSection: React.FC = () => {
                     <div className="absolute top-0 bottom-0 left-1/2 w-48 h-full origin-left -translate-x-1/2 bg-gradient-to-r from-orange-500/80 to-transparent" style={{ transform: 'scaleX(-1)', opacity: reflectionCoefficient / 100 }} />
                     <div className="absolute top-0 bottom-0 left-1/2 w-48 h-full origin-left -translate-x-1/2 bg-gradient-to-r from-orange-500/80 to-transparent" style={{ opacity: transmissionCoefficient / 100 }} />
                 </div>
-                <div className="w-full md:w-1/3 flex flex-col justify-center">
+                <div className="w-full xl:w-1/3 flex flex-col justify-center">
                     <div className="grid grid-cols-2 gap-2 mb-4">
                         <div>
                             <label className="text-sm text-white/70">Tissue 1</label>
@@ -105,8 +105,8 @@ const AttenuationSpectrumSection: React.FC = () => {
             title="Interactive Attenuation Spectrum"
             description="Attenuation is frequency-dependent. Higher frequencies attenuate more rapidly. This effect varies significantly between different tissue types."
         >
-            <div className="flex flex-col md:flex-row gap-6">
-                <div className="w-full md:w-2/3 h-64 bg-gray-900 rounded-lg p-4 relative">
+            <div className="flex flex-col xl:flex-row gap-4 sm:gap-6">
+                <div className="w-full xl:w-2/3 h-48 sm:h-64 bg-gray-900 rounded-lg p-4 relative">
                     <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
                         <path d={pathData} fill="none" stroke={color} strokeWidth="2" style={{ transition: 'd 0.3s' }} />
                     </svg>
@@ -114,9 +114,9 @@ const AttenuationSpectrumSection: React.FC = () => {
                     <span className="absolute top-1/2 -left-4 text-xs text-white/50 transform -rotate-90">Attenuation (dB)</span>
                 </div>
                 <div className="w-full md:w-1/3 flex flex-col justify-center gap-2">
-                     <h4 className="text-white/80 mb-1 text-center">Select Tissue:</h4>
+                     <h4 className="text-white/80 mb-1 text-center text-sm sm:text-base">Select Tissue:</h4>
                     {(Object.keys(TISSUES) as TissueKey[]).map(t => (
-                        <ControlButton key={t} onClick={() => setTissue(t)} secondary={tissue !== t}>
+                        <ControlButton key={t} onClick={() => setTissue(t)} secondary={tissue !== t} className="py-3 text-sm sm:text-base">
                             {t}
                         </ControlButton>
                     ))}
@@ -136,7 +136,7 @@ const RayleighScatteringSection: React.FC = () => {
             description="When the sound beam encounters structures much smaller than its wavelength (like red blood cells), the sound scatters uniformly in all directions. This effect increases dramatically with frequency (∝ f⁴)."
         >
             <div className="flex flex-col md:flex-row gap-6">
-                <div className="w-full md:w-2/3 h-64 bg-gray-900 rounded-xl relative overflow-hidden flex items-center justify-center p-4">
+                <div className="w-full md:w-2/3 h-48 sm:h-64 bg-gray-900 rounded-xl relative overflow-hidden flex items-center justify-center p-4">
                     <div className="absolute top-4 left-4 w-48 h-2 rounded-full bg-orange-500" style={{ transform: `scaleX(${1 - (frequency-1)/14})`, transformOrigin: 'left' }} />
                     {Array.from({ length: 8 }).map((_, i) => (
                         <div key={i} className="absolute w-2 h-2 bg-red-400 rounded-full" style={{ animation: `rayleigh-scatter 1s ease-in-out infinite alternate`, animationDelay: `${i*0.1}s`}}>
@@ -146,7 +146,7 @@ const RayleighScatteringSection: React.FC = () => {
                         </div>
                     ))}
                 </div>
-                <div className="w-full md:w-1/3 flex flex-col justify-center">
+                <div className="w-full xl:w-1/3 flex flex-col justify-center">
                     <label className="block text-white/80 mb-2">Frequency</label>
                     <input type="range" min="1" max="15" value={frequency} onChange={e => setFrequency(Number(e.target.value))} className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-yellow-400" />
                     <div className="text-center mt-2 font-mono text-lg text-yellow-400">{frequency} MHz</div>

@@ -18,7 +18,7 @@ const WeekNode: React.FC<{
     onModuleClick: (moduleId: DemoId) => void; 
     index: number;
 }> = ({ week, isCompleted, onModuleClick, index }) => {
-    // FIX: Retrieve userProfile from context to fix 'Cannot find name userProfile' error
+    // Retrieve userProfile from context
     const { userProfile } = useUser();
 
     return (
@@ -26,10 +26,10 @@ const WeekNode: React.FC<{
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: index * 0.1 }}
-            className="relative flex gap-8 pb-16 last:pb-0 group"
+            className="relative flex gap-4 sm:gap-8 pb-12 sm:pb-16 last:pb-0 group"
         >
             {/* Timeline Line */}
-            <div className="absolute left-[23px] top-12 bottom-0 w-0.5 bg-white/5 group-last:hidden">
+            <div className="absolute left-[19px] sm:left-[23px] top-10 sm:top-12 bottom-0 w-0.5 bg-white/5 group-last:hidden">
                 <motion.div 
                     className="w-full bg-cyan-500 shadow-[0_0_10px_#06b6d4]" 
                     initial={{ height: 0 }} 
@@ -40,28 +40,28 @@ const WeekNode: React.FC<{
 
             {/* Circular Marker */}
             <div className="relative shrink-0 mt-1">
-                <div className={`w-12 h-12 rounded-full border-2 flex items-center justify-center transition-all duration-500 ${
+                <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 flex items-center justify-center transition-all duration-500 z-10 relative ${
                     isCompleted 
                     ? 'bg-cyan-500 border-cyan-400 shadow-[0_0_20px_#06b6d4]' 
                     : 'bg-black border-white/10 group-hover:border-cyan-400/50'
                 }`}>
                     {isCompleted ? (
-                        <CheckCircleIcon className="w-6 h-6 text-black" />
+                        <CheckCircleIcon className="w-5 h-5 sm:w-6 sm:h-6 text-black" />
                     ) : (
-                        <span className="text-xs font-black font-mono text-white/40 group-hover:text-white">0{week.week}</span>
+                        <span className="text-[10px] sm:text-xs font-black font-mono text-white/40 group-hover:text-white">0{week.week}</span>
                     )}
                 </div>
             </div>
 
             {/* Content Card */}
             <div className="flex-grow">
-                <div className="bg-[#0f0f12] border border-white/10 rounded-[2.5rem] p-8 hover:border-cyan-400/30 transition-all duration-500 shadow-2xl relative overflow-hidden">
-                    <div className="absolute top-0 right-0 p-8 opacity-5"><TargetIcon className="w-24 h-24" /></div>
+                <div className="bg-[#0f0f12] border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-4 sm:p-8 hover:border-cyan-400/30 transition-all duration-500 shadow-2xl relative overflow-hidden">
+                    <div className="absolute top-0 right-0 p-8 opacity-5"><TargetIcon className="w-16 h-16 sm:w-24 sm:h-24" /></div>
                     
                     <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-6">
                         <div>
                             <span className="text-[10px] font-black text-cyan-400 uppercase tracking-[0.3em] mb-2 block">Tactical Phase 0{week.week}</span>
-                            <h3 className="text-2xl font-black text-white uppercase tracking-tighter leading-none">{week.title}</h3>
+                            <h3 className="text-xl sm:text-2xl font-black text-white uppercase tracking-tighter leading-none">{week.title}</h3>
                         </div>
                         <div className="bg-white/5 px-4 py-2 rounded-xl border border-white/5">
                             <p className="text-[8px] font-mono text-white/30 uppercase tracking-widest mb-1">Status</p>
@@ -146,18 +146,18 @@ const RoadmapView: React.FC<RoadmapViewProps> = ({ onClose, onModuleClick }) => 
 
     return (
         <div className="max-w-[1400px] mx-auto p-4 sm:p-10 pt-6">
-            <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-16 shrink-0">
-                <div className="flex items-center gap-6">
-                    <button onClick={onClose} className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-cyan-400/50 transition-all text-white/40 hover:text-white shadow-xl">
-                        <ChevronRightIcon className="w-6 h-6 rotate-180" />
+            <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-10 sm:mb-16 shrink-0">
+                <div className="flex items-center gap-4 sm:gap-6">
+                    <button onClick={onClose} className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-cyan-400/50 transition-all text-white/40 hover:text-white shadow-xl touch-manipulation">
+                        <ChevronRightIcon className="w-5 h-5 sm:w-6 sm:h-6 rotate-180" />
                     </button>
                     <div>
-                        <h2 className="text-4xl font-black text-white uppercase tracking-tighter leading-none">Neural Roadmap</h2>
-                        <p className="text-xs text-white/30 font-mono uppercase tracking-[0.4em] mt-3">Strategic Progression Matrix // Sector: {roadmap.learningStyle}</p>
+                        <h2 className="text-2xl sm:text-4xl font-black text-white uppercase tracking-tighter leading-none">Neural Roadmap</h2>
+                        <p className="text-[10px] sm:text-xs text-white/30 font-mono uppercase tracking-[0.4em] mt-2 sm:mt-3">Strategic Progression Matrix // Sector: {roadmap.learningStyle}</p>
                     </div>
                 </div>
 
-                <div className="flex flex-col items-end gap-3 bg-white/5 p-6 rounded-3xl border border-white/10 shadow-inner min-w-[280px]">
+                <div className="flex flex-col items-end gap-3 bg-white/5 p-5 sm:p-6 rounded-3xl border border-white/10 shadow-inner w-full md:w-auto min-w-0 md:min-w-[280px]">
                     <div className="flex justify-between w-full mb-1">
                         <span className="text-[10px] font-black text-cyan-400 uppercase tracking-widest">Global Sync Progress</span>
                         <span className="text-[10px] font-mono text-white font-bold">{Math.round(totalProgress)}%</span>

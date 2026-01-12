@@ -58,12 +58,12 @@ const MatchingExercise: React.FC<MatchingExerciseProps> = ({ title = "Knowledge 
     };
 
     return (
-        <div className="bg-gray-800/50 border border-white/10 rounded-xl p-6 my-6 not-prose">
+        <div className="bg-gray-800/50 border border-white/10 rounded-xl p-4 sm:p-6 my-4 sm:my-6 not-prose">
             <h3 className="text-lg font-bold text-[var(--gold)] mb-4 flex items-center gap-2">
                 🧩 {title}
             </h3>
             
-            <div className="flex flex-col md:flex-row gap-8 justify-between">
+            <div className="flex flex-col md:flex-row gap-4 sm:gap-8 justify-between">
                 {/* Left Column (Terms) */}
                 <div className="flex-1 space-y-3">
                     {leftItems.map(item => {
@@ -76,7 +76,7 @@ const MatchingExercise: React.FC<MatchingExerciseProps> = ({ title = "Knowledge 
                                 layout
                                 onClick={() => handleLeftClick(item.id)}
                                 disabled={isMatched}
-                                className={`w-full p-4 rounded-xl text-left text-sm font-semibold transition-all border-2 relative overflow-hidden ${
+                                className={`w-full p-3 sm:p-4 rounded-xl text-left text-sm font-semibold transition-all border-2 relative overflow-hidden ${
                                     isMatched 
                                         ? 'bg-green-500/20 border-green-500 text-green-400 opacity-50' 
                                         : isSelected 
@@ -105,7 +105,7 @@ const MatchingExercise: React.FC<MatchingExerciseProps> = ({ title = "Knowledge 
                                 disabled={isMatched}
                                 animate={isError ? { x: [-5, 5, -5, 5, 0] } : {}}
                                 transition={{ duration: 0.4 }}
-                                className={`w-full p-4 rounded-xl text-left text-sm transition-all border-2 relative ${
+                                className={`w-full p-3 sm:p-4 rounded-xl text-left text-sm transition-all border-2 relative ${
                                     isMatched 
                                         ? 'bg-green-500/20 border-green-500 text-green-400 opacity-50' 
                                         : isError

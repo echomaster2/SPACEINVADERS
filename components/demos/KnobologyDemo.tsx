@@ -224,17 +224,17 @@ const KnobologyDemo: React.FC = () => {
 
     return (
         <DemoSection title="System Optimization (Knobology)" description="An unoptimized image is on screen. Use your knowledge to adjust the controls and achieve a diagnostic-quality image. Status is auto-vaulted.">
-            <div className="flex flex-col xl:flex-row gap-6">
+            <div className="flex flex-col xl:flex-row gap-4 sm:gap-6">
                 <div className="w-full xl:w-[45%] flex flex-col">
                     <p className="text-center text-sm text-yellow-300 italic mb-2">
                         CHALLENGE: Optimize for a {scenario === 'deep_liver' ? 'deep liver lesion' : 'superficial thyroid nodule'}.
                     </p>
-                    <div className="flex-grow aspect-[4/5] bg-black rounded-xl p-1 relative overflow-hidden ring-2 ring-gray-700">
+                    <div className="flex-grow aspect-square sm:aspect-[4/5] bg-black rounded-xl p-1 relative overflow-hidden ring-2 ring-gray-700">
                         <UltrasoundImageDisplay style={imageStyle} scenario={scenario} harmonics={harmonics} />
                         <div className="absolute inset-0 pointer-events-none" style={focusBlurTopStyle} />
                         <div className="absolute inset-0 pointer-events-none" style={focusBlurBottomStyle} />
                         <svg width="0" height="0" style={{position: 'absolute'}}><defs><linearGradient id="tgc-gradient" x1="0.5" y1="0" x2="0.5" y2="1">{tgcGradientStops}</linearGradient></defs></svg>
-                        <div className="absolute top-2 right-2 text-right text-xs font-mono bg-black/50 p-2 rounded">
+                        <div className="absolute top-2 right-2 text-right text-[10px] sm:text-xs font-mono bg-black/50 p-2 rounded">
                             <p>Depth: {depth.toFixed(1)} cm</p><p>FR: {frameRate.toFixed(0)} Hz</p>
                             <p>MI: {mi.toFixed(2)}</p><p>TI: {ti.toFixed(2)}</p>
                         </div>
@@ -254,10 +254,21 @@ const KnobologyDemo: React.FC = () => {
                         <ControlButton onClick={autoOptimize} fullWidth>Auto Optimize</ControlButton>
                     </ControlPanel>
                     <ControlPanel title="Receiver" colorClass="text-orange-300">
-                         <div><label className="text-sm font-mono">Gain ({gain})</label><input type="range" min="20" max="100" value={gain} onChange={e => setGain(Number(e.target.value))} className="w-full accent-orange-400" /></div>
-                        <div><label className="text-sm font-mono">Dyn. Range ({dynamicRange}dB)</label><input type="range" min="30" max="90" value={dynamicRange} onChange={e => setDynamicRange(Number(e.target.value))} className="w-full accent-orange-400" /></div>
-                         <div className="mt-2"><h4 className="text-center mb-1 text-sm font-mono">TGC</h4>
-                             <div className="space-y-2"><input type="range" value={tgc[0]} onChange={e => setTgc(p => [Number(e.target.value), p[1], p[2]])} className="w-full accent-orange-400" title="Near"/><input type="range" value={tgc[1]} onChange={e => setTgc(p => [p[0], Number(e.target.value), p[2]])} className="w-full accent-orange-400" title="Mid"/><input type="range" value={tgc[2]} onChange={e => setTgc(p => [p[0], p[1], Number(e.target.value)])} className="w-full accent-orange-400" title="Far"/></div>
+                         <div>
+                            <label className="block text-[10px] sm:text-xs font-black text-white/40 uppercase tracking-widest mb-2">Gain ({gain})</label>
+                            <input type="range" min="20" max="100" value={gain} onChange={e => setGain(Number(e.target.value))} className="w-full h-1.5 sm:h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-orange-400" />
+                        </div>
+                        <div>
+                            <label className="block text-[10px] sm:text-xs font-black text-white/40 uppercase tracking-widest mb-2">Dyn. Range ({dynamicRange}dB)</label>
+                            <input type="range" min="30" max="90" value={dynamicRange} onChange={e => setDynamicRange(Number(e.target.value))} className="w-full h-1.5 sm:h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-orange-400" />
+                        </div>
+                         <div className="mt-2">
+                            <h4 className="text-center mb-2 text-[10px] sm:text-xs font-black text-white/40 uppercase tracking-widest">TGC</h4>
+                             <div className="space-y-2">
+                                <input type="range" value={tgc[0]} onChange={e => setTgc(p => [Number(e.target.value), p[1], p[2]])} className="w-full h-1.5 sm:h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-orange-400" title="Near"/>
+                                <input type="range" value={tgc[1]} onChange={e => setTgc(p => [p[0], Number(e.target.value), p[2]])} className="w-full h-1.5 sm:h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-orange-400" title="Mid"/>
+                                <input type="range" value={tgc[2]} onChange={e => setTgc(p => [p[0], p[1], Number(e.target.value)])} className="w-full h-1.5 sm:h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-orange-400" title="Far"/>
+                            </div>
                          </div>
                     </ControlPanel>
                     <div className="md:col-span-2 lg:col-span-1">

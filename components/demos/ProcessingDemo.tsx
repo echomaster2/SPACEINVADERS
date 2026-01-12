@@ -105,8 +105,8 @@ const ProcessingDemo: React.FC = () => {
             >
                 <div className="flex flex-col lg:flex-row gap-8">
                     {/* Image Display */}
-                    <div className="w-full lg:w-2/3 h-[480px] bg-black rounded-xl p-4 flex flex-col items-center justify-center">
-                        <div className="w-[300px] h-[400px] graticule-bg overflow-hidden relative">
+                    <div className="w-full lg:w-2/3 h-80 sm:h-[480px] bg-black rounded-xl p-4 flex flex-col items-center justify-center">
+                        <div className="w-full sm:w-[300px] h-full sm:h-[400px] graticule-bg overflow-hidden relative">
                              <div className="w-full h-full bg-cover bg-center" style={{ ...imageStyle, backgroundImage: `url('https://images.unsplash.com/photo-1581092917382-17c482684803?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80')`}}></div>
                              <div className={`absolute top-2 left-2 text-sm font-bold px-2 py-1 rounded ${isFrozen ? 'bg-cyan-500 text-black' : 'bg-red-500 text-white animate-pulse'}`}>
                                 {isFrozen ? 'FROZEN' : 'LIVE'}
@@ -121,7 +121,7 @@ const ProcessingDemo: React.FC = () => {
                         </ControlButton>
 
                         {/* Preprocessing Controls */}
-                        <div className={`mt-6 p-4 rounded-lg border-2 transition-all duration-300 ${isFrozen ? 'border-gray-700 text-gray-500' : 'border-cyan-400 text-white'}`}>
+                        <div className={`mt-6 p-3 sm:p-4 rounded-lg border-2 transition-all duration-300 ${isFrozen ? 'border-gray-700 text-gray-500' : 'border-cyan-400 text-white'}`}>
                             <h4 className="font-bold text-lg mb-4 text-center">Preprocessing</h4>
                             <div className={`space-y-4 ${isFrozen ? 'opacity-50 cursor-not-allowed' : ''}`}>
                                 <div>
@@ -136,7 +136,7 @@ const ProcessingDemo: React.FC = () => {
                         </div>
 
                         {/* Postprocessing Controls */}
-                        <div className={`mt-4 p-4 rounded-lg border-2 transition-all duration-300 ${!isFrozen ? 'border-gray-700 text-gray-500' : 'border-orange-400 text-white'}`}>
+                        <div className={`mt-4 p-3 sm:p-4 rounded-lg border-2 transition-all duration-300 ${!isFrozen ? 'border-gray-700 text-gray-500' : 'border-orange-400 text-white'}`}>
                             <h4 className="font-bold text-lg mb-4 text-center">Postprocessing</h4>
                             <div className={`space-y-4 ${!isFrozen ? 'opacity-50 cursor-not-allowed' : ''}`}>
                                 <div>

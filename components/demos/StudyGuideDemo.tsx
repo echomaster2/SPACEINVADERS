@@ -115,13 +115,13 @@ const StudyQuiz: React.FC = () => {
     if (!currentQuestion) return <div>No questions available.</div>;
 
     return (
-        <div className="bg-gray-800/50 p-6 rounded-xl border border-white/10 max-w-2xl mx-auto">
+        <div className="bg-gray-800/50 p-4 sm:p-6 rounded-xl border border-white/10 max-w-2xl mx-auto">
             <div className="flex justify-between items-center mb-6">
-                <h3 className="text-xl font-bold text-white">Mixed Review Quiz</h3>
-                <span className="text-sm text-white/50">{currentQuestionIndex + 1} / {sessionQuestions.length}</span>
+                <h3 className="text-lg sm:text-xl font-bold text-white">Mixed Review Quiz</h3>
+                <span className="text-xs sm:text-sm text-white/50">{currentQuestionIndex + 1} / {sessionQuestions.length}</span>
             </div>
             
-            <p className="text-lg text-white mb-6">{currentQuestion.questionText}</p>
+            <p className="text-base sm:text-lg text-white mb-6">{currentQuestion.questionText}</p>
             
             <div className="space-y-3">
                 {currentQuestion.options.map((option) => {
@@ -180,15 +180,10 @@ const Glossary: React.FC = () => {
     const { addHistoryItem } = useAIHistory();
 
     const filteredTerms = useMemo(() => {
-        const newTerms = Object.values(NEW_FLASHCARDS).flat().map(fc => ({
-            term: fc.front,
-            definition: fc.back,
-            // Map category if needed, or ignore
-        }));
-
-        return [...EXISTING_FLASHCARDS, ...newTerms]
-            .filter(card => 
-                card.term.toLowerCase().includes(filter.toLowerCase()) || 
+        return PRE_GENERATED_FLASHCARDS
+            .map(card => ({ term: card.term, definition: card.definition }))
+            .filter(card =>
+                card.term.toLowerCase().includes(filter.toLowerCase()) ||
                 card.definition.toLowerCase().includes(filter.toLowerCase())
             )
             .sort((a, b) => a.term.localeCompare(b.term));

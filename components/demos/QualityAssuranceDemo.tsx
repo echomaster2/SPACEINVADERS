@@ -47,7 +47,7 @@ const DistanceAccuracySection: React.FC = () => {
             description="Verify the machine's electronic calipers are accurate using a phantom with targets at known distances. Acceptance criteria is typically within ±2%."
         >
             <div className="flex flex-col md:flex-row gap-6">
-                <div ref={phantomRef} className="w-full md:w-2/3 h-96 bg-gray-800/50 rounded-xl p-4 relative cursor-crosshair" onMouseUp={handleMouseUp}>
+                <div ref={phantomRef} className="w-full md:w-2/3 h-64 sm:h-96 bg-gray-800/50 rounded-xl p-4 relative cursor-crosshair" onMouseUp={handleMouseUp}>
                     {TARGETS.map(target => (
                          <div key={target.id} className="w-full h-0.5 bg-white/50 flex items-center" style={{ position: 'absolute', top: `${target.depth * PIXELS_PER_MM}px` }}>
                             <span className="text-xs text-white/70 ml-2">{target.depth} mm</span>
@@ -115,7 +115,7 @@ const ResolutionSection: React.FC = () => {
         >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Phantom View */}
-                <div className="h-80 bg-gray-700/50 rounded-lg p-4 relative overflow-hidden">
+                <div className="h-64 sm:h-80 bg-gray-700/50 rounded-lg p-4 relative overflow-hidden">
                     <p className="absolute top-2 left-2 text-xs text-white/70 font-bold">QA PHANTOM</p>
                     <div className="absolute top-[25%] left-[10%] w-[80%] h-0.5 bg-gray-500/50" />
                     <div className="absolute top-[50%] left-[10%] w-[80%] h-0.5 bg-gray-500/50" />
@@ -133,7 +133,7 @@ const ResolutionSection: React.FC = () => {
                 </div>
 
                 {/* B-Mode Image View */}
-                <div className="h-80 bg-black rounded-lg p-6 relative overflow-hidden">
+                <div className="h-64 sm:h-80 bg-black rounded-lg p-6 relative overflow-hidden">
                     <p className="absolute top-2 left-2 text-xs text-white/70 font-bold z-20">B-MODE IMAGE</p>
                     <div className="relative flex flex-col justify-between h-full z-10">
                          <div>
@@ -190,7 +190,7 @@ const ImageIntegritySection: React.FC = () => {
             description="Visually inspect for the dead zone, uniformity, and artifacts like banding or element dropout which indicate equipment problems."
         >
             <div className="flex flex-col md:flex-row gap-6">
-                <div className="w-full md:w-2/3 h-80 bg-gray-600 rounded-xl relative overflow-hidden">
+                <div className="w-full md:w-2/3 h-64 sm:h-80 bg-gray-600 rounded-xl relative overflow-hidden">
                     <div className="absolute top-0 left-0 w-full h-4 bg-black/80 z-10 flex items-center justify-center text-xs font-bold text-yellow-400">DEAD ZONE</div>
                      {state === 'Banding' && (
                         <div className="absolute inset-0 flex justify-around">

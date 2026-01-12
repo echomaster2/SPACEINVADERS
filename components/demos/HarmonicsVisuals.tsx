@@ -53,7 +53,7 @@ export const HarmonicImagingVisual: React.FC = () => {
                 <ControlButton onClick={() => setMode('Fundamental')} secondary={mode !== 'Fundamental'}>Fundamental</ControlButton>
                 <ControlButton onClick={() => setMode('Harmonic')} secondary={mode !== 'Harmonic'}>Harmonic (THI)</ControlButton>
             </div>
-            <div className="relative h-64 bg-black rounded-lg overflow-hidden border border-white/10 group">
+            <div className="relative h-56 sm:h-64 bg-black rounded-lg overflow-hidden border border-white/10 group">
                 {/* Background Noise/Texture */}
                 <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(#fff 0.5px, transparent 0.5px)', backgroundSize: '4px 4px' }}></div>
 

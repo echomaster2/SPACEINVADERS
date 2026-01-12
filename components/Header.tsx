@@ -15,7 +15,9 @@ import {
     SpeakerWaveIcon,
     PlayIcon,
     PauseIcon,
-    SparklesIcon
+    SparklesIcon,
+    Bars3Icon,
+    XMarkIcon
 } from './Icons';
 import SettingsModal from './SettingsModal';
 import { useAIAssistant } from '../contexts/AIAssistantContext';
@@ -149,6 +151,7 @@ const Header: React.FC<HeaderProps> = ({ userProfile, activeView, onResetProgres
   const { isOpen: isAIOpen, setIsOpen: setIsAIOpen } = useAIAssistant();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isAudioOpen, setIsAudioOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -201,13 +204,78 @@ const Header: React.FC<HeaderProps> = ({ userProfile, activeView, onResetProgres
     );
   };
 
+  const MobileNavItem: React.FC<{ label: string, view: ActiveView, onClick: () => void, icon: React.ReactNode }> = ({ label, view, onClick, icon }) => {
+    const active = activeView === view;
+    return (
+        <motion.button 
+            whileTap={{ scale: 0.95 }}
+            onClick={() => { playClick(); setIsMobileMenuOpen(false); onClick(); }}
+            className={`w-full flex items-center gap-4 px-6 py-4 rounded-2xl transition-all duration-300 border ${active ? 'bg-[var(--gold)]/10 border-[var(--gold)]/20' : 'bg-white/5 border-white/5'}`}
+        >
+            <span className={`${active ? 'text-[var(--gold)]' : 'text-white/40'}`}>{icon}</span>
+            <span className={`text-xs font-black uppercase tracking-[0.2em] ${active ? 'text-white' : 'text-white/40'}`}>
+                {label}
+            </span>
+        </motion.button>
+    );
+  };
+
   return (
+    <>
+    <AnimatePresence>
+        {isMobileMenuOpen && (
+            <motion.div
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                className="fixed inset-0 z-[200] bg-[#050505]/95 backdrop-blur-3xl pt-24 px-6 flex flex-col gap-4"
+            >
+                <button 
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="absolute top-6 right-6 p-2 rounded-full bg-white/5 border border-white/10 text-white/40 hover:text-white"
+                >
+                    <XMarkIcon className="w-6 h-6" />
+                </button>
+
+                <MobileNavItem label="Command Center" view="dashboard" onClick={onDashboardClick} icon={<GridIcon className="w-5 h-5" />} />
+                {userProfile?.studyPath && (
+                    <MobileNavItem label="Neural Roadmap" view="roadmap" onClick={onRoadmapClick} icon={<TargetIcon className="w-5 h-5" />} />
+                )}
+                <MobileNavItem label="Data Archives" view="archive" onClick={onArchiveClick} icon={<CardStackIcon className="w-5 h-5" />} />
+                <MobileNavItem label="Comms Uplink" view="comms" onClick={onCommsClick} icon={<SpeakerWaveIcon className="w-5 h-5" />} />
+                
+                <div className="mt-auto mb-10 p-6 rounded-2xl bg-white/5 border border-white/10">
+                     <div className="flex items-center gap-4 mb-4">
+                        <UserAvatar user={userProfile || defaultProfile} size="md" />
+                        <div>
+                            <p className="text-white font-bold">{userProfile?.name || 'Operator'}</p>
+                            <p className="text-[10px] text-white/40 font-mono uppercase tracking-widest">Lvl {level} • {xpProgress.toFixed(0)}%</p>
+                        </div>
+                     </div>
+                     <button 
+                        onClick={() => { setShowSettings(true); setIsMobileMenuOpen(false); }}
+                        className="w-full py-3 rounded-xl bg-white/10 text-xs font-bold uppercase tracking-widest text-white/60 hover:text-white hover:bg-white/20 transition-all"
+                     >
+                        System Settings
+                     </button>
+                </div>
+            </motion.div>
+        )}
+    </AnimatePresence>
+
     <header className="sticky top-0 z-[100] w-full px-4 py-3 pointer-events-none">
       <div className="max-w-[1700px] mx-auto relative h-16 flex items-center justify-between gap-4 px-4 sm:px-12 pointer-events-auto">
         <div className="absolute inset-0 bg-[#050505]/75 backdrop-blur-3xl border border-white/[0.08] rounded-2xl shadow-2xl overflow-hidden" />
         
         {/* Left Sector: Brand & Nav */}
         <div className="flex items-center gap-2 lg:gap-10 min-w-0 relative z-10">
+            <button 
+                onClick={() => setIsMobileMenuOpen(true)}
+                className="lg:hidden p-2 -ml-2 text-white/60 hover:text-white"
+            >
+                <Bars3Icon className="w-6 h-6" />
+            </button>
+
             <motion.div 
                 whileHover={{ scale: 1.01 }} 
                 className="cursor-pointer flex items-center gap-3 shrink-0" 
@@ -225,7 +293,7 @@ const Header: React.FC<HeaderProps> = ({ userProfile, activeView, onResetProgres
                 </div>
             </motion.div>
 
-            <div className="flex items-center gap-0.5 bg-black/40 p-1 rounded-xl border border-white/5">
+            <div className="hidden lg:flex items-center gap-0.5 bg-black/40 p-1 rounded-xl border border-white/5">
                 <NavItem label="Command" view="dashboard" onClick={onDashboardClick} icon={<GridIcon className="w-3.5 h-3.5" />} />
                 {userProfile?.studyPath && (
                     <NavItem label="Roadmap" view="roadmap" onClick={onRoadmapClick} icon={<TargetIcon className="w-3.5 h-3.5 text-cyan-400" />} />
@@ -356,6 +424,7 @@ const Header: React.FC<HeaderProps> = ({ userProfile, activeView, onResetProgres
           {showSettings && <SettingsModal isOpen={showSettings} onClose={() => setShowSettings(false)} />}
       </AnimatePresence>
     </header>
+    </>
   );
 };
 

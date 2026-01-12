@@ -115,7 +115,7 @@ const DynamicRangeDemo: React.FC = () => {
             return (
                 <div
                     key={base}
-                    className="w-16 h-16 transition-colors duration-200"
+                    className="w-12 h-12 sm:w-16 sm:h-16 transition-colors duration-200"
                     style={{ backgroundColor: `rgb(${remappedGray}, ${remappedGray}, ${remappedGray})` }}
                 />
             );
@@ -136,7 +136,7 @@ const DynamicRangeDemo: React.FC = () => {
             >
                 <div className="flex flex-col lg:flex-row gap-8">
                     {/* Image Display */}
-                    <div className="w-full lg:w-2/3 bg-black rounded-xl p-6 flex flex-col items-center justify-center gap-6">
+                    <div className="w-full lg:w-2/3 bg-black rounded-xl p-4 sm:p-6 flex flex-col items-center justify-center gap-4 sm:gap-6">
                         <div className="flex gap-4 p-4 bg-gray-900 rounded-lg">
                             {imagePatches}
                         </div>
@@ -147,7 +147,7 @@ const DynamicRangeDemo: React.FC = () => {
                     <div className="w-full lg:w-1/3 flex flex-col justify-center">
                         <h4 className="font-bold text-yellow-400 text-center mb-4">Dynamic Range Control</h4>
                         <div className="space-y-3 bg-gray-800/50 p-4 rounded-lg">
-                            <label className="block text-white/80 mb-2">Dynamic Range</label>
+                            <label className="block text-[10px] sm:text-xs font-black text-white/40 uppercase tracking-widest mb-2">Dynamic Range</label>
                             <input
                                 type="range"
                                 min="20"
@@ -155,7 +155,7 @@ const DynamicRangeDemo: React.FC = () => {
                                 step="5"
                                 value={dynamicRange}
                                 onChange={e => setDynamicRange(Number(e.target.value))}
-                                className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-yellow-400"
+                                className="w-full h-1.5 sm:h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-yellow-400"
                             />
                             <div className="text-center mt-2 font-mono text-xl text-yellow-400">{dynamicRange} dB</div>
                         </div>
